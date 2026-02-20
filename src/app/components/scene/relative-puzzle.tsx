@@ -30,14 +30,14 @@ export function RelativePuzzle(props: React.ComponentProps<'group'>) {
 
   useEffect(() => {
     Object.values(materials).forEach((mat) => {
-      mat.roughness = 0.27
-      mat.envMapIntensity = .5;
+      mat.roughness = 0.3
+      mat.envMapIntensity = 1;
       mat.needsUpdate = true;
     });
   }, [materials]);
 
   return (
-    <group {...props} dispose={null} receiveShadow castShadow>
+    <group {...props} dispose={null} position={[0, 0, 0]} receiveShadow castShadow>
       <mesh castShadow receiveShadow name="shell_7_mat4_0" geometry={nodes.shell_7_mat4_0.geometry} material={materials.mat4} position={[-3.969, 10.049, -0.636]} rotation={[Math.PI, 0, -Math.PI]} scale={11.729} />
       <mesh castShadow receiveShadow name="Box001_22_-_Default_0" geometry={nodes['Box001_22_-_Default_0'].geometry} material={materials['22_-_Default']} position={[0.723, 7.297, 7.34]} rotation={[-1.573, 0, -3.049]} scale={[0.234, 0.133, 13.561]} />
     </group>
