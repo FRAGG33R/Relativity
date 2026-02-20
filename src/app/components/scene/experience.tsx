@@ -32,10 +32,10 @@ export default function Experience() {
       <CameraTrackingLight />
 	  <directionalLight
 		ref={lightRef}
-		color={"#ccc2a9"}
+		color={"#b09d71"}
         position={[0, 34, 0]}
 
-		intensity={4}
+		intensity={3}
       >
 	  <Helper type={THREE.DirectionalLightHelper} args={[2, 'blue']} />
 	  </directionalLight>
