@@ -1,12 +1,13 @@
-import Image from "next/image";
-import dynamic from 'next/dynamic'
-import Experience from './components/scene/experience'
-
+import Experience from "./components/scene/experience";
+import { OverlayLayout } from "./components/overlay/overlay-layout";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center font-sans">
-		<Experience />
-    </div>
+    <main>
+      <div className="fixed inset-0 z-0">
+        <Experience />
+      </div>
+      {/* <OverlayLayout /> */}
+    </main>
   );
 }
