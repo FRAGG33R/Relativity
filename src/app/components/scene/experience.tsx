@@ -2,7 +2,7 @@
 
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useRef } from "react";
+import { Suspense } from "react";
 import { OrbitControls, Environment, Helper } from "@react-three/drei";
 import { RelativePuzzle } from "./relative-puzzle";
 import { CameraTrackingLight } from "./camera-tracking-light";
@@ -20,7 +20,7 @@ export default function Experience() {
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 0.7,
       }}
-        camera={{ fov: 45, position: [13, 10, -40] }}
+        camera={{ fov: 45, position: [0, 14, 35] }}
       	shadows={{ type: THREE.VSMShadowMap }}
     >
       <color attach="background" args={["#000000"]} />
@@ -38,7 +38,7 @@ export default function Experience() {
           <N8AO quality="high" aoRadius={3.5} intensity={8} color="black"/>
         </EffectComposer>
       <Suspense fallback={null}>
-        <RelativePuzzle />
+        <RelativePuzzle rotation={[0, 0, 0]} position={[-0.6, 4.1, 25]} />
 		<Environment
         files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
         environmentIntensity={0.47}

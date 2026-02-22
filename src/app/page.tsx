@@ -1,11 +1,12 @@
-import Experience from "./components/scene/experience";
 import { OverlayLayout } from "./components/overlay/overlay-layout";
+import Scene from "./components/scene/scene";
 
 export default function Home() {
+	
   return (
     <main>
       <div className="fixed inset-0 z-0">
-        <Experience />
+        <Scene />
       </div>
       {/* <OverlayLayout /> */}
     </main>
