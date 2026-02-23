@@ -53,7 +53,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
     }
   }, [phase, onFinished]);
 
-  if (phase === "done") return null;
+//   if (phase === "done") return null;
 
   const pct = Math.floor(displayed);
 
@@ -132,25 +132,25 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
       <div className="relative z-10 flex flex-col items-center select-none">
         {/* Project title */}
         <p
-          className="loader-enter font-mono text-[9px] uppercase tracking-[0.45em] text-stone-dim/50"
+          className="loader-enter font-mono mb-1 text-[10px] uppercase tracking-[0.45em] text-stone-dim"
           style={{ animationDelay: "0.2s" }}
         >
           The Relative Impossible
         </p>
 
         {/* Ornamental corner brackets */}
-        <div className="loader-enter relative mt-9 mb-8" style={{ animationDelay: "0.4s" }}>
+        <div className="loader-enter relative" style={{ animationDelay: "0.4s" }}>
           <div className="corner-bracket corner-tl" />
           <div className="corner-bracket corner-tr" />
           <div className="corner-bracket corner-bl" />
           <div className="corner-bracket corner-br" />
           
           {/* Percentage — hero element with perspective */}
-          <div className="percentage-display">
-            <span className="font-serif text-[clamp(6rem,16vw,13rem)] leading-none tracking-tight text-stone/95 tabular-nums">
+          <div className="percentage-display px-4">
+            <span className="font-serif text-[clamp(6rem,16vw,13rem)] leading-none tracking-tight text-stone tabular-nums">
               {pct}
             </span>
-            <span className="font-serif text-[clamp(2rem,5vw,4rem)] leading-none tracking-tight text-stone-dim/40 ml-2">
+            <span className="font-serif text-[clamp(2rem,5vw,4rem)] leading-none tracking-tight text-stone-dim ml-2">
               %
             </span>
           </div>
@@ -158,7 +158,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
 
         {/* Geometric progress indicator */}
         <div
-          className="loader-enter relative"
+          className="loader-enter relative "
           style={{ animationDelay: "0.6s" }}
         >
           {/* Progress ring */}
@@ -204,7 +204,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
                 cy="3"
                 r="1.5"
                 fill={displayed >= mark ? "#e8e4de" : "#4a4744"}
-                opacity={displayed >= mark ? 0.5 : 0.2}
+                opacity={displayed >= mark ? 1 : 0.5}
                 style={{ transition: 'all 0.4s ease-out' }}
               />
             ))}
@@ -217,7 +217,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
                 key={mark}
                 className="font-mono text-[7px] tracking-wider"
                 style={{
-                  color: displayed >= mark ? 'rgba(232, 228, 222, 0.35)' : 'rgba(74, 71, 68, 0.25)',
+                  color: displayed >= mark ? 'rgba(232, 228, 222, 0.65)' : 'rgba(74, 71, 68, 0.35)',
                   transition: 'color 0.4s ease-out'
                 }}
               >
@@ -229,7 +229,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
 
         {/* Status */}
         <p
-          className="loader-enter mt-8 font-mono text-[8px] uppercase tracking-[0.35em] text-stone-dim/30"
+          className="loader-enter mt-8 font-mono text-[10px] uppercase tracking-[0.35em] text-stone-dim"
           style={{ animationDelay: "0.8s" }}
         >
           <span className="inline-block perspective-shift">Loading</span>
@@ -239,7 +239,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
 
         {/* Subtitle */}
         <p
-          className="loader-enter mt-4 font-mono text-[7px] uppercase tracking-[0.3em] text-stone-dim/20 max-w-xs text-center"
+          className="loader-enter mt-4 font-mono text-[8px] uppercase tracking-[0.3em] text-stone-dim max-w-xs text-center"
           style={{ animationDelay: "1s" }}
         >
           Reality changes depending on where you stand
