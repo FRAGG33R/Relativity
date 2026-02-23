@@ -20,7 +20,7 @@ export default function Experience() {
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 0.7,
       }}
-        camera={{ fov: 45, position: [0,0, 10] }}
+        camera={{ fov: 45, position: [0,0, 10]}}
       	shadows={{ type: THREE.VSMShadowMap }}
     >
       <color attach="background" args={["#000000"]} />
