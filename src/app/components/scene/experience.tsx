@@ -20,7 +20,7 @@ export default function Experience() {
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 0.7,
       }}
-        camera={{ fov: 45, position: [0, 14, 35] }}
+        camera={{ fov: 45, position: [0,0, 10] }}
       	shadows={{ type: THREE.VSMShadowMap }}
     >
       <color attach="background" args={["#000000"]} />
@@ -38,7 +38,7 @@ export default function Experience() {
           <N8AO quality="high" aoRadius={3.5} intensity={8} color="black"/>
         </EffectComposer>
       <Suspense fallback={null}>
-        <RelativePuzzle rotation={[0, 0, 0]} position={[-0.6, 4.1, 25]} />
+        <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0.84,-8.87, 14.8]} />
 		<Environment
         files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
         environmentIntensity={0.47}

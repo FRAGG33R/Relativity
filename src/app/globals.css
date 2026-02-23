@@ -8,6 +8,7 @@
   --color-stone-dim: #4a4744;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-dm-serif);
 }
 
 html {
@@ -77,4 +78,22 @@ body {
 
 .animate-gentle-pulse {
   animation: gentle-pulse 2.4s ease-in-out infinite;
+}
+
+/* --- Loader --- */
+
+@keyframes loader-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.loader-enter {
+  opacity: 0;
+  animation: loader-enter 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
