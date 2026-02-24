@@ -363,7 +363,7 @@ body {
   align-items: baseline;
   justify-content: center;
   animation: subtle-glow 3s ease-in-out infinite;
-  filter: drop-shadow(0 0 40px rgba(232, 228, 222, 0.15));;
+  /* filter: drop-shadow(0 0 40px rgba(232, 228, 222, 0.15));; */
 }
 
 @keyframes subtle-glow {

@@ -1,5 +1,5 @@
-import { OverlayLayout } from "./components/overlay/overlay-layout";
-import Scene from "./components/scene/scene";
+import { OverlayLayout } from "../components/overlay/overlay-layout";
+import Scene from "../components/scene/scene";
 
 export default function Home() {
 	
