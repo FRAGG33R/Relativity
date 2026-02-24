@@ -3,9 +3,10 @@
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
-import { OrbitControls, Environment, Helper } from "@react-three/drei";
+import { Environment, Helper } from "@react-three/drei";
 import { RelativePuzzle } from "./relative-puzzle";
 import { CameraTrackingLight } from "./camera-tracking-light";
+import { CameraController } from "./camera-controller";
 import { EffectComposer, N8AO } from '@react-three/postprocessing';
 
 
@@ -24,7 +25,7 @@ export default function Experience() {
       	shadows={{ type: THREE.VSMShadowMap }}
     >
       <color attach="background" args={["#000000"]} />
-      <OrbitControls />
+      <CameraController />
       {process.env.NODE_ENV === 'development' && <axesHelper args={[5]} />}
       <CameraTrackingLight />
 	  <directionalLight
