@@ -28,15 +28,21 @@ export function SectionContent({
   }[align];
 
   const padding = {
-    left: "pl-8 md:pl-20 lg:pl-32",
+    left: "pl-10 md:pl-20 lg:pl-32",
     center: "px-8",
-    right: "pr-8 md:pr-20 lg:pr-32",
+    right: "pr-10 md:pr-20 lg:pr-32",
   }[align];
 
   const lineOrigin = {
     left: "origin-left",
     center: "origin-center",
     right: "origin-right",
+  }[align];
+
+  const ghostAlign = {
+    left: "-left-4",
+    center: "left-1/2 -translate-x-1/2",
+    right: "-right-4",
   }[align];
 
   return (
@@ -48,22 +54,29 @@ export function SectionContent({
         willChange: "opacity, transform",
       }}
     >
-      <div className={`max-w-md ${textAlign}`}>
-        <span className="font-mono text-[9px] tracking-[0.3em] text-stone-dim">
+      <div className={`relative max-w-md ${textAlign}`}>
+        {/* Large ghost number */}
+        <span
+          className={`absolute -top-20 font-serif text-[9rem] leading-none text-white/2.5 select-none pointer-events-none ${ghostAlign}`}
+        >
+          {index}
+        </span>
+
+        <span className="font-mono text-[9px] tracking-[0.35em] text-stone-dim/50">
           {index}
         </span>
 
         <div
-          className={`mt-3 h-px w-10 bg-stone/15 ${lineOrigin} ${
+          className={`mt-3 h-px w-12 bg-stone/10 ${lineOrigin} ${
             align === "right" ? "ml-auto" : align === "center" ? "mx-auto" : ""
           }`}
         />
 
-        <h2 className="mt-6 font-sans text-[clamp(1.25rem,3.5vw,2.75rem)] font-extralight uppercase tracking-[0.14em] text-stone leading-tight">
+        <h2 className="mt-7 font-sans text-[clamp(1.5rem,3.5vw,2.75rem)] font-extralight uppercase tracking-[0.12em] text-stone/85 leading-[1.1]">
           {title}
         </h2>
 
-        <p className="mt-5 font-sans text-[13px] font-light leading-[1.9] text-stone-muted/80">
+        <p className="mt-6 font-sans text-[12px] md:text-[13px] font-light leading-loose text-stone-muted/55">
           {body}
         </p>
       </div>

@@ -45,35 +45,49 @@ export function StandOverlayController() {
   if (!overlayReady) return null;
 
   const stand = STANDS[displayedIndex];
-  const contentVisible =
-    !isTransitioning && displayedIndex === currentIndex;
+  const contentVisible = !isTransitioning && displayedIndex === currentIndex;
 
   return (
     <div className="fixed inset-0 z-10 pointer-events-none">
+      {/* Vignette — frames the 3D scene, aids text readability */}
+      <div className="absolute inset-0 scene-vignette pointer-events-none" />
+
+      {/* Logo */}
       <Logo onLogoClick={() => goToStand(0)} />
 
+      {/* Stand counter — top right */}
+      <div className="absolute top-8 right-8 md:right-10 flex items-center gap-3">
+        <span className="font-mono text-[9px] tracking-[0.3em] text-stone-dim/40">
+          {String(currentIndex + 1).padStart(2, "0")}
+        </span>
+        <div className="w-4 h-px bg-stone-dim/20" />
+        <span className="font-mono text-[9px] tracking-[0.3em] text-stone-dim/25">
+          {String(STANDS.length).padStart(2, "0")}
+        </span>
+      </div>
+
+      {/* Section nav */}
       <SectionNav
         sections={SECTION_NAMES}
         activeIndex={currentIndex}
         onNavigate={(i) => goToStand(i + 1)}
       />
 
-      <div className="absolute inset-5 border border-white/3 pointer-events-none" />
+      {/* Subtle frame border */}
+      <div className="absolute inset-5 border border-white/2.5 pointer-events-none" />
 
-      {/* Stand content */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div
-          className="w-full transition-opacity ease-out"
-          style={{
-            opacity: contentVisible ? 1 : 0,
-            transitionDuration: `${CONTENT_FADE_MS}ms`,
-          }}
-        >
-          {stand.overlay.type === "hero" ? (
-            <div className="flex justify-center">
-              <HeroSection opacity={1} />
-            </div>
-          ) : (
+      {/* Content area */}
+      <div
+        className="absolute inset-0 transition-opacity ease-out"
+        style={{
+          opacity: contentVisible ? 1 : 0,
+          transitionDuration: `${CONTENT_FADE_MS}ms`,
+        }}
+      >
+        {stand.overlay.type === "hero" ? (
+          <HeroSection />
+        ) : (
+          <div className="absolute inset-0 flex items-center">
             <SectionContent
               index={stand.overlay.index!}
               title={stand.overlay.title}
@@ -82,20 +96,20 @@ export function StandOverlayController() {
               translateY={0}
               align={ALIGN[(displayedIndex - 1) % ALIGN.length]}
             />
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
-      {/* Stand indicator dots */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 pointer-events-auto">
+      {/* Stand indicator — editorial dashes */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-auto">
         {STANDS.map((s, i) => (
           <button
             key={s.id}
             onClick={() => goToStand(i)}
-            className={`w-1.5 h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
+            className={`h-px transition-all duration-700 ease-out cursor-pointer ${
               i === currentIndex
-                ? "bg-stone/70 scale-150"
-                : "bg-white/15 hover:bg-white/30"
+                ? "w-6 bg-stone/60"
+                : "w-2.5 bg-white/10 hover:bg-white/25 hover:w-4"
             }`}
           />
         ))}

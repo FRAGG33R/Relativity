@@ -25,8 +25,7 @@ export default function Experience() {
       	shadows={{ type: THREE.VSMShadowMap }}
     >
       <color attach="background" args={["#000000"]} />
-      {/* <CameraController /> */}
-	  <OrbitControls />
+      <CameraController />
       {process.env.NODE_ENV === 'development' && <axesHelper args={[5]} />}
       <CameraTrackingLight />
 	  <directionalLight
