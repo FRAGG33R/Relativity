@@ -9,8 +9,8 @@ Title: THE relative IMPOSSIBLE 3D PUZZLE
 */
 
 import * as THREE from 'three'
-import React, { useEffect } from 'react'
-import { useGLTF } from '@react-three/drei'
+import React, { useEffect, useMemo } from 'react'
+import { useGLTF, useTexture } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
 
 type GLTFResult = GLTF & {
@@ -27,6 +27,21 @@ type GLTFResult = GLTF & {
 
 export function RelativePuzzle(props: React.ComponentProps<'group'>) {
   const { nodes, materials } = useGLTF('/Models/relative_puzzle-transformed.glb') as unknown as GLTFResult
+  const boxTexture = useTexture('/Models/box-texture.png')
+
+  useEffect(() => {
+    boxTexture.flipY = true
+    boxTexture.colorSpace = THREE.SRGBColorSpace
+    boxTexture.needsUpdate = true
+  }, [boxTexture])
+
+  const boxMaterial = useMemo(() => {
+    return new THREE.MeshStandardMaterial({
+      map: boxTexture,
+      roughness: 0.3,
+      envMapIntensity: 1,
+    })
+  }, [boxTexture])
 
   useEffect(() => {
     Object.values(materials).forEach((mat) => {
@@ -39,7 +54,7 @@ export function RelativePuzzle(props: React.ComponentProps<'group'>) {
   return (
     <group {...props} dispose={null} receiveShadow castShadow>
       <mesh castShadow receiveShadow name="shell_7_mat4_0" geometry={nodes.shell_7_mat4_0.geometry} material={materials.mat4} position={[-3.969, 10.049, -0.636]} rotation={[Math.PI, 0, -Math.PI]} scale={11.729} />
-      <mesh castShadow receiveShadow name="Box001_22_-_Default_0" geometry={nodes['Box001_22_-_Default_0'].geometry} material={materials['22_-_Default']} position={[0.723, 7.297, 7.34]} rotation={[-1.573, 0, -3.049]} scale={[0.234, 0.133, 13.561]} />
+      <mesh castShadow receiveShadow name="Box001_22_-_Default_0" geometry={nodes['Box001_22_-_Default_0'].geometry} material={boxMaterial} position={[0.723, 7.297, 7.34]} rotation={[-1.573, 0, -3.049]} scale={[0.234, 0.133, 13.561]} />
     </group>
   )
 }

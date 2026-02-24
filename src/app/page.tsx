@@ -7,7 +7,7 @@ export default function Home() {
       <div className="fixed inset-0 z-0">
         <Scene />
       </div>
-      <StandOverlayController />
+      {/* <StandOverlayController /> */}
     </main>
   );
 }
