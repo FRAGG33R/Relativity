@@ -67,15 +67,15 @@ export function StandOverlayController() {
       </div>
 
       {/* Section nav */}
-      <SectionNav
+      {/* <SectionNav
         sections={SECTION_NAMES}
         activeIndex={currentIndex}
         onNavigate={(i) => goToStand(i + 1)}
-      />
+      /> */}
 
       {/* Frame border with corner accents */}
       <div className="absolute inset-6 pointer-events-none">
-        <div className="absolute inset-0 border border-stone/[0.06]" />
+        <div className="absolute inset-0 border border-stone/6" />
         <div className="absolute -top-px -left-px w-6 h-px bg-stone/25" />
         <div className="absolute -top-px -left-px w-px h-6 bg-stone/25" />
         <div className="absolute -top-px -right-px w-6 h-px bg-stone/25" />

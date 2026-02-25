@@ -4,7 +4,7 @@ interface ScrollProgressProps {
 
 export function ScrollProgress({ progress }: ScrollProgressProps) {
   return (
-    <div className="absolute right-8 md:right-10 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4">
+    <div className="absolute left-8 md:left-10 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4">
       <span
         className="font-mono text-[8px] tracking-[0.2em] text-stone-dim/60 uppercase"
         style={{ writingMode: "vertical-rl" }}

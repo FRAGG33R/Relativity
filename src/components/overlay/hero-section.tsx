@@ -11,7 +11,7 @@ export function HeroSection() {
 
         {/* Overline */}
         <p
-          className="hero-reveal font-mono text-[10px] md:text-[11px] tracking-[0.45em] text-stone/40 uppercase mb-6"
+          className="hero-reveal font-mono text-[10px] md:text-[11.5px] tracking-[0.45em] text-stone/40 uppercase mb-6"
           style={{ animationDelay: "0.4s" }}
         >
           The Relative Impossible
@@ -26,10 +26,15 @@ export function HeroSection() {
             Frame
           </span>
           <span
-            className="hero-reveal block font-serif text-[clamp(1.3rem,2.8vw,2rem)] italic tracking-[0.04em] text-stone/50 leading-loose ml-1"
-            style={{ animationDelay: "0.7s" }}
+            className="hero-reveal block  -mt-3 font-serif text-[clamp(1.3rem,2.8vw,2.6rem)] italic tracking-[0.04em] text-stone/30 leading-loose ml-1"
+            style={{
+              animationDelay: "0.7s",
+              fontFamily: "var(--font-eb-garamond), serif",
+            }}
           >
+			<span>
             of
+			</span>
           </span>
           <span
             className="hero-reveal block font-sans text-[clamp(2.6rem,7vw,6rem)] font-extralight uppercase tracking-[0.12em] text-stone leading-[0.92]"
@@ -62,13 +67,13 @@ export function HeroSection() {
         style={{ animationDelay: "1.8s" }}
       >
         <span
-          className="font-mono text-[9px] tracking-[0.35em] text-stone/40 uppercase"
+          className="font-mono text-[10px] tracking-[0.35em] text-stone/60 uppercase"
           style={{ writingMode: "vertical-rl" }}
         >
           Scroll to explore
         </span>
         <div className="w-px h-14 overflow-hidden">
-          <div className="w-full h-full bg-stone/50 animate-scroll-line" />
+          <div className="w-full h-full bg-stone/60 animate-scroll-line" />
         </div>
       </div>
     </div>
