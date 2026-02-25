@@ -28,15 +28,21 @@ export function SectionContent({
   }[align];
 
   const padding = {
-    left: "pl-10 md:pl-20 lg:pl-32",
+    left: "pl-10 md:pl-16 lg:pl-24",
     center: "px-8",
-    right: "pr-10 md:pr-20 lg:pr-32",
+    right: "pr-10 md:pr-16 lg:pr-24",
   }[align];
 
   const lineOrigin = {
     left: "origin-left",
     center: "origin-center",
     right: "origin-right",
+  }[align];
+
+  const blockAlign = {
+    left: "items-start",
+    center: "items-center",
+    right: "items-end",
   }[align];
 
   const ghostAlign = {
@@ -54,29 +60,38 @@ export function SectionContent({
         willChange: "opacity, transform",
       }}
     >
-      <div className={`relative max-w-md ${textAlign}`}>
-        {/* Large ghost number */}
+      <div className={`relative max-w-md ${textAlign} flex flex-col ${blockAlign}`}>
+        {/* Large ghost number — hero-quality atmosphere */}
         <span
-          className={`absolute -top-20 font-serif text-[9rem] leading-none text-white/2.5 select-none pointer-events-none ${ghostAlign}`}
+          className={`absolute -top-24 font-serif text-[9rem] leading-none text-white/2.5 select-none pointer-events-none ${ghostAlign}`}
         >
           {index}
         </span>
 
-        <span className="font-mono text-[9px] tracking-[0.35em] text-stone-dim/50">
-          {index}
-        </span>
-
+        {/* Vertical accent line — matches hero */}
         <div
-          className={`mt-3 h-px w-12 bg-stone/10 ${lineOrigin} ${
+          className={`w-px h-12 bg-linear-to-b from-stone/40 to-transparent mb-6 ${align === "center" ? "mx-auto" : ""}`}
+        />
+
+        {/* Overline — same as hero (The Relative Impossible) */}
+        <p className="font-mono text-[10px] md:text-[11.5px] tracking-[0.45em] text-stone/40 uppercase mb-5">
+          Stand {index}
+        </p>
+
+        {/* Divider line — matches hero h-px w-24 */}
+        <div
+          className={`h-px w-24 bg-stone/25 ${lineOrigin} ${
             align === "right" ? "ml-auto" : align === "center" ? "mx-auto" : ""
           }`}
         />
 
-        <h2 className="mt-7 font-sans text-[clamp(1.5rem,3.5vw,2.75rem)] font-extralight uppercase tracking-[0.12em] text-stone/85 leading-[1.1]">
+        {/* Title — hero title typography (font-extralight uppercase) */}
+        <h2 className="mt-6 font-sans text-[clamp(1.6rem,3.5vw,2.75rem)] font-extralight uppercase tracking-[0.12em] text-stone/90 leading-[1.1]">
           {title}
         </h2>
 
-        <p className="mt-6 font-sans text-[12px] md:text-[13px] font-light leading-loose text-stone-muted/55">
+        {/* Body — hero description style (font-mono, stone/50, tight tracking) */}
+        <p className="mt-6 font-mono text-[10px] md:text-[11px] tracking-[0.06em] text-stone/50 leading-[2.4] max-w-[320px]">
           {body}
         </p>
       </div>

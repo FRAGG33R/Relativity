@@ -55,7 +55,6 @@ export function RelativePuzzle(props: React.ComponentProps<'group'>) {
     <group {...props} receiveShadow castShadow>
       <mesh castShadow receiveShadow name="shell_7_mat4_0" geometry={nodes.shell_7_mat4_0.geometry} material={materials.mat4} position={[-3.969, 10.049, -0.636]} rotation={[Math.PI, 0, -Math.PI]} scale={11.729} />
       <mesh castShadow receiveShadow name="Box001_22_-_Default_0" geometry={nodes['Box001_22_-_Default_0'].geometry} material={boxMaterial} position={[0.723, 7.297, 7.34]} rotation={[-1.573, 0, -3.049]} scale={[0.239, 0.19, 13.561]}  />
-	  
     </group>
   )
 }

@@ -39,7 +39,7 @@ export default function Experience() {
           <N8AO quality="high" aoRadius={3.5} intensity={8} color="black"/>
         </EffectComposer>
       <Suspense fallback={null}>
-        <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0.84,-9.5, 14.68]} />
+        <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0.866,-9.5, 14.68]} />
 		<Environment
         files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
         environmentIntensity={0.47}

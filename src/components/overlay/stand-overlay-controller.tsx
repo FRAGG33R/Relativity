@@ -6,7 +6,6 @@ import { useWheelStands } from "@/hooks/useWheelStands";
 import { Logo } from "./logo";
 import { HeroSection } from "./hero-section";
 import { SectionContent } from "./section-content";
-import { SectionNav } from "./section-nav";
 
 const SECTION_STANDS = STANDS.filter((s) => s.overlay.type === "section");
 const SECTION_NAMES = SECTION_STANDS.map(
@@ -65,26 +64,8 @@ export function StandOverlayController() {
           {String(STANDS.length).padStart(2, "0")}
         </span>
       </div>
-
-      {/* Section nav */}
-      {/* <SectionNav
-        sections={SECTION_NAMES}
-        activeIndex={currentIndex}
-        onNavigate={(i) => goToStand(i + 1)}
-      /> */}
-
-      {/* Frame border with corner accents */}
-      <div className="absolute inset-6 pointer-events-none">
-        <div className="absolute inset-0 border border-stone/6" />
-        <div className="absolute -top-px -left-px w-6 h-px bg-stone/25" />
-        <div className="absolute -top-px -left-px w-px h-6 bg-stone/25" />
-        <div className="absolute -top-px -right-px w-6 h-px bg-stone/25" />
-        <div className="absolute -top-px -right-px w-px h-6 bg-stone/25" />
-        <div className="absolute -bottom-px -left-px w-6 h-px bg-stone/25" />
-        <div className="absolute -bottom-px -left-px w-px h-6 bg-stone/25" />
-        <div className="absolute -bottom-px -right-px w-6 h-px bg-stone/25" />
-        <div className="absolute -bottom-px -right-px w-px h-6 bg-stone/25" />
-      </div>
+      {/* Frame border — hero-style subtle edge */}
+      <div className="absolute inset-5 border border-white/6 pointer-events-none" />
 
       {/* Content area */}
       <div

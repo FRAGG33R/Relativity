@@ -34,33 +34,133 @@ export const STANDS: Stand[] = [
     },
   },
   {
-    id: "perspective",
+    id: "stand-01",
     camera: { position: [8, 4, 8], lookAt: [0, 1, 0] },
     overlay: {
       type: "section",
       index: "01",
-      title: "Perspective",
-      body: "Every observer occupies a singular point in space. What is visible from one position remains hidden from another. The puzzle is not the object\u2009—\u2009it is the limitation of the eye.",
+      title: "The Observer",
+      body: "You are not outside the arrangement. Where you stand decides what exists. The stand does not explain itself\u2009—\u2009it reveals only what your position allows.",
     },
   },
   {
-    id: "conflict",
+    id: "stand-02",
     camera: { position: [-8, 2, 6], lookAt: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "02",
-      title: "Conflict",
-      body: "When two truths contradict, neither is false. They are simply measured from different frames. Bias is not a flaw of perception\u2009—\u2009it is perception itself.",
+      title: "Singular Point",
+      body: "One place, one angle, one version of the truth. From here the impossible looks coherent. Move, and the coherence slips. The stand is a permission to believe\u2009—\u2009for a moment.",
     },
   },
   {
-    id: "structure",
+    id: "stand-03",
     camera: { position: [3, 12, 5], lookAt: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "03",
+      title: "Conflict",
+      body: "Two truths can contradict and both hold. The stand does not resolve them\u2009—\u2009it holds the tension. Bias is not a flaw of perception. It is perception itself, seen from another stand.",
+    },
+  },
+  {
+    id: "stand-04",
+    camera: { position: [-5, 6, 9], lookAt: [0, 0.5, 0] },
+    overlay: {
+      type: "section",
+      index: "04",
       title: "Structure",
-      body: "Beneath apparent chaos lies geometry. The impossible shape resolves when you accept that structure is not fixed\u2009—\u2009it is relational.",
+      body: "Beneath apparent chaos lies geometry that refuses to close. The stand offers a frame in which the impossible seems inevitable. Structure is not fixed\u2009—\u2009it is relational. So is meaning.",
+    },
+  },
+  {
+    id: "stand-05",
+    camera: { position: [6, 3, 7], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "05",
+      title: "The Hidden Face",
+      body: "What you see from this stand is all you get. The other faces exist only when you move. The stand is a reminder: the whole is never given. It is promised, then withdrawn.",
+    },
+  },
+  {
+    id: "stand-06",
+    camera: { position: [-7, 5, 6], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "06",
+      title: "Partial Truth",
+      body: "Every description is a stand\u2014a place from which something is true. From here, the staircase ascends. From there, it descends. The stand does not lie. It withholds.",
+    },
+  },
+  {
+    id: "stand-07",
+    camera: { position: [4, 8, 6], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "07",
+      title: "Limitation of the Eye",
+      body: "The puzzle is not the object. The puzzle is that you have only one pair of eyes, one position, one now. The stand is that position made visible\u2009—\u2009and therefore questionable.",
+    },
+  },
+  {
+    id: "stand-08",
+    camera: { position: [-4, 4, 10], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "08",
+      title: "Relativity",
+      body: "Reality changes depending on where you stand. This stand is one of fourteen. Each is complete. None is the whole. The impossibility is not in the object but in the desire to see every stand at once.",
+    },
+  },
+  {
+    id: "stand-09",
+    camera: { position: [7, 2, 8], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "09",
+      title: "The Missing View",
+      body: "What you cannot see from here is not absent. It is elsewhere, required by another stand. The stand teaches humility: your view is always one view. The rest is inference, or faith.",
+    },
+  },
+  {
+    id: "stand-10",
+    camera: { position: [-6, 7, 7], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "10",
+      title: "Boundary",
+      body: "The edge of what you can see is not the edge of what is. The stand marks a boundary between the visible and the merely implied. To step to the next stand is to redraw that line.",
+    },
+  },
+  {
+    id: "stand-11",
+    camera: { position: [5, 5, 9], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "11",
+      title: "Illusion",
+      body: "From this angle the impossible looks inevitable. The stand does not break the illusion\u2009—\u2009it deepens it. You are asked not to solve it but to inhabit the moment when it almost makes sense.",
+    },
+  },
+  {
+    id: "stand-12",
+    camera: { position: [-3, 9, 6], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "12",
+      title: "The Next Stand",
+      body: "There is always another position. Another stand. Another truth that does not replace this one but stands beside it. The journey is not toward a single answer but through many coherent, incompatible views.",
+    },
+  },
+  {
+    id: "stand-13",
+    camera: { position: [2, 6, 10], lookAt: [0, 0, 0] },
+    overlay: {
+      type: "section",
+      index: "13",
+      title: "Frame of Reference",
+      body: "You began with a frame. You passed through thirteen stands. Each was a frame. The relative impossible is not a puzzle to be solved. It is an invitation to hold many frames at once\u2009—\u2009and to let go.",
     },
   },
 ];
