@@ -49,19 +49,19 @@ export function StandOverlayController() {
 
   return (
     <div className="fixed inset-0 z-10 pointer-events-none">
-      {/* Vignette — frames the 3D scene, aids text readability */}
+      {/* Vignette */}
       <div className="absolute inset-0 scene-vignette pointer-events-none" />
 
       {/* Logo */}
       <Logo onLogoClick={() => goToStand(0)} />
 
       {/* Stand counter — top right */}
-      <div className="absolute top-8 right-8 md:right-10 flex items-center gap-3">
-        <span className="font-mono text-[9px] tracking-[0.3em] text-stone-dim/40">
+      <div className="absolute top-10 right-10 md:right-12 flex items-center gap-3">
+        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/50">
           {String(currentIndex + 1).padStart(2, "0")}
         </span>
-        <div className="w-4 h-px bg-stone-dim/20" />
-        <span className="font-mono text-[9px] tracking-[0.3em] text-stone-dim/25">
+        <div className="w-5 h-px bg-stone/20" />
+        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/25">
           {String(STANDS.length).padStart(2, "0")}
         </span>
       </div>
@@ -73,8 +73,18 @@ export function StandOverlayController() {
         onNavigate={(i) => goToStand(i + 1)}
       />
 
-      {/* Subtle frame border */}
-      <div className="absolute inset-5 border border-white/2.5 pointer-events-none" />
+      {/* Frame border with corner accents */}
+      <div className="absolute inset-6 pointer-events-none">
+        <div className="absolute inset-0 border border-stone/[0.06]" />
+        <div className="absolute -top-px -left-px w-6 h-px bg-stone/25" />
+        <div className="absolute -top-px -left-px w-px h-6 bg-stone/25" />
+        <div className="absolute -top-px -right-px w-6 h-px bg-stone/25" />
+        <div className="absolute -top-px -right-px w-px h-6 bg-stone/25" />
+        <div className="absolute -bottom-px -left-px w-6 h-px bg-stone/25" />
+        <div className="absolute -bottom-px -left-px w-px h-6 bg-stone/25" />
+        <div className="absolute -bottom-px -right-px w-6 h-px bg-stone/25" />
+        <div className="absolute -bottom-px -right-px w-px h-6 bg-stone/25" />
+      </div>
 
       {/* Content area */}
       <div
@@ -100,16 +110,16 @@ export function StandOverlayController() {
         )}
       </div>
 
-      {/* Stand indicator — editorial dashes */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-auto">
+      {/* Stand indicator dashes */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2.5 pointer-events-auto">
         {STANDS.map((s, i) => (
           <button
             key={s.id}
             onClick={() => goToStand(i)}
-            className={`h-px transition-all duration-700 ease-out cursor-pointer ${
+            className={`transition-all duration-700 ease-out cursor-pointer ${
               i === currentIndex
-                ? "w-6 bg-stone/60"
-                : "w-2.5 bg-white/10 hover:bg-white/25 hover:w-4"
+                ? "w-7 h-[2px] bg-stone/60"
+                : "w-3 h-px bg-stone/15 hover:bg-stone/30 hover:w-5"
             }`}
           />
         ))}

@@ -1,53 +1,53 @@
 export function HeroSection() {
   return (
     <div className="absolute inset-0">
-      {/* Main content — anchored bottom-left, out of the artwork's way */}
-      <div className="absolute bottom-24 md:bottom-28 left-10 md:left-16 lg:left-24">
+      {/* Main content — anchored bottom-left */}
+      <div className="absolute bottom-14 md:bottom-18 left-10 md:left-16 lg:left-24">
         {/* Vertical accent line */}
         <div
-          className="hero-reveal w-px h-14 bg-linear-to-b from-stone/20 to-transparent mb-8"
+          className="hero-reveal w-px h-16 bg-linear-to-b from-stone/40 to-transparent mb-8"
           style={{ animationDelay: "0.2s" }}
         />
 
-        {/* Overline / edition label */}
+        {/* Overline */}
         <p
-          className="hero-reveal font-mono text-[8px] md:text-[9px] tracking-[0.5em] text-stone-dim/50 uppercase mb-5"
+          className="hero-reveal font-mono text-[10px] md:text-[11px] tracking-[0.45em] text-stone/40 uppercase mb-6"
           style={{ animationDelay: "0.4s" }}
         >
           The Relative Impossible
         </p>
 
-        {/* Title — staggered lines with "of" de-emphasised */}
+        {/* Title */}
         <h1>
           <span
-            className="hero-reveal block font-sans text-[clamp(2.2rem,6vw,5rem)] font-extralight uppercase tracking-[0.14em] text-stone/90 leading-[0.92]"
+            className="hero-reveal block font-sans text-[clamp(2.6rem,7vw,6rem)] font-extralight uppercase tracking-[0.12em] text-stone leading-[0.92]"
             style={{ animationDelay: "0.55s" }}
           >
             Frame
           </span>
           <span
-            className="hero-reveal block font-sans text-[clamp(1.4rem,3.2vw,2.6rem)] font-extralight uppercase tracking-[0.22em] text-stone/35 leading-[1.6] ml-[0.15em]"
+            className="hero-reveal block font-serif text-[clamp(1.3rem,2.8vw,2rem)] italic tracking-[0.04em] text-stone/50 leading-loose ml-1"
             style={{ animationDelay: "0.7s" }}
           >
             of
           </span>
           <span
-            className="hero-reveal block font-sans text-[clamp(2.2rem,6vw,5rem)] font-extralight uppercase tracking-[0.14em] text-stone/90 leading-[0.92]"
+            className="hero-reveal block font-sans text-[clamp(2.6rem,7vw,6rem)] font-extralight uppercase tracking-[0.12em] text-stone leading-[0.92]"
             style={{ animationDelay: "0.85s" }}
           >
             Reference
           </span>
         </h1>
 
-        {/* Hairline divider */}
+        {/* Divider */}
         <div
-          className="hero-reveal mt-7 h-px w-20 bg-stone/10 origin-left"
+          className="hero-reveal mt-8 h-px w-24 bg-stone/25 origin-left"
           style={{ animationDelay: "1s" }}
         />
 
         {/* Description */}
         <p
-          className="hero-reveal mt-5 max-w-[280px] font-mono text-[9px] md:text-[10px] tracking-[0.08em] text-stone-muted/45 leading-[2.2]"
+          className="hero-reveal mt-6 max-w-[300px] font-mono text-[10px] md:text-[11px] tracking-[0.06em] text-stone/50 leading-[2.4]"
           style={{ animationDelay: "1.15s" }}
         >
           An exploration of perspective
@@ -56,16 +56,19 @@ export function HeroSection() {
         </p>
       </div>
 
-      {/* Scroll indicator — center bottom */}
+      {/* Scroll indicator — right side, vertically centered */}
       <div
-        className="hero-reveal absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="hero-reveal absolute right-10 md:right-12 top-1/2 -translate-y-1/2 flex flex-col items-center gap-4"
         style={{ animationDelay: "1.8s" }}
       >
-        <span className="font-mono text-[7px] tracking-[0.4em] text-stone-dim/30 uppercase">
-          Scroll
+        <span
+          className="font-mono text-[9px] tracking-[0.35em] text-stone/40 uppercase"
+          style={{ writingMode: "vertical-rl" }}
+        >
+          Scroll to explore
         </span>
-        <div className="w-px h-8 overflow-hidden">
-          <div className="w-full h-full bg-stone-dim/40 animate-scroll-line" />
+        <div className="w-px h-14 overflow-hidden">
+          <div className="w-full h-full bg-stone/50 animate-scroll-line" />
         </div>
       </div>
     </div>

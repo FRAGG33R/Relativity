@@ -10,25 +10,27 @@ export function SectionNav({
   onNavigate,
 }: SectionNavProps) {
   return (
-    <nav className="absolute left-8 md:left-10 bottom-10 flex flex-col gap-5">
+    <nav className="absolute left-10 md:left-12 top-1/2 -translate-y-1/2 flex flex-col gap-5">
       {sections.map((section, i) => {
         const isActive = activeIndex === i + 1;
         return (
           <button
             key={section}
             onClick={() => onNavigate(i)}
-            className="pointer-events-auto flex items-center gap-3 cursor-pointer group"
+            className="pointer-events-auto flex items-center gap-4 cursor-pointer group"
           >
             <div
               className={`h-px transition-all duration-700 ease-out ${
-                isActive ? "w-7 bg-stone/80" : "w-3 bg-white/8 group-hover:w-5 group-hover:bg-stone/30"
+                isActive
+                  ? "w-8 bg-stone/70"
+                  : "w-3 bg-stone/10 group-hover:w-6 group-hover:bg-stone/30"
               }`}
             />
             <span
-              className={`font-mono text-[9px] uppercase tracking-[0.2em] transition-all duration-700 ease-out ${
+              className={`font-mono text-[10px] uppercase tracking-[0.2em] transition-all duration-700 ease-out ${
                 isActive
-                  ? "text-stone/90"
-                  : "text-stone-dim/40 group-hover:text-stone-dim/70"
+                  ? "text-stone/80"
+                  : "text-stone/25 group-hover:text-stone/50"
               }`}
             >
               {section}
