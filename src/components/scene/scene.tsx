@@ -11,6 +11,7 @@ export default function Scene() {
     <>
       <Experience />
       <Loader onFinished={() => useStandStore.getState().setLoaderDone()} />
+		
     </>
   );
 }
