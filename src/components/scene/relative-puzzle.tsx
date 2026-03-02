@@ -9,9 +9,10 @@ Title: THE relative IMPOSSIBLE 3D PUZZLE
 */
 
 import * as THREE from 'three'
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { useGLTF, useTexture } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
+import { useThree } from '@react-three/fiber'
 
 type GLTFResult = GLTF & {
   nodes: {
@@ -28,6 +29,23 @@ type GLTFResult = GLTF & {
 export function RelativePuzzle(props: React.ComponentProps<'group'>) {
   const { nodes, materials } = useGLTF('/Models/relative_puzzle-transformed.glb') as unknown as GLTFResult
   const boxTexture = useTexture('/Models/box-texture.png')
+
+  const { camera } = useThree();
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "development") return;
+
+    const handler = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== "p") return;
+      console.log(
+        "[CameraController] position:",
+        camera.position.toArray().map((v) => +v.toFixed(2)),
+		camera
+      );
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [camera]);
 
   useEffect(() => {
     boxTexture.flipY = true

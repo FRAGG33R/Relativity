@@ -2,15 +2,17 @@
 
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
-import { Suspense } from "react";
+import { Suspense, useRef } from "react";
 import { Environment, Helper, OrbitControls } from "@react-three/drei";
 import { RelativePuzzle } from "./relative-puzzle";
 import { CameraTrackingLight } from "./camera-tracking-light";
 import { CameraController } from "./camera-controller";
 import { EffectComposer, N8AO } from '@react-three/postprocessing';
 
-
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 export default function Experience() {
+	const orbitRef = useRef<OrbitControlsImpl | null>(null);
+	
   return (
     <Canvas
       dpr={[1, 2]}
@@ -21,12 +23,12 @@ export default function Experience() {
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 0.7,
       }}
-        camera={{ fov: 45, position: [0,0, 10]}} //[0,0, 10]
+        camera={{ fov: 45, position: [0, 0, 10]}}
       	shadows={{ type: THREE.VSMShadowMap }}
     >
       <color attach="background" args={["#000000"]} />
-      <CameraController />
-	  {/* <OrbitControls /> */}
+      <CameraController orbitRef={orbitRef} />
+	  <OrbitControls ref={orbitRef} enabled={false}/>
       {process.env.NODE_ENV === 'development' && <axesHelper args={[5]} />}
       <CameraTrackingLight />
 	  <directionalLight
@@ -40,7 +42,7 @@ export default function Experience() {
           <N8AO quality="high" aoRadius={3.5} intensity={8} color="black"/>
         </EffectComposer>
       <Suspense fallback={null}>
-        <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0.866,-9.5, 14.68]} />
+        <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0,0,0]} />
 		<Environment
         files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
         environmentIntensity={0.47}

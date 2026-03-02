@@ -11,21 +11,22 @@ export interface Stand {
   id: string;
   camera: {
     position: [number, number, number];
+    target: [number, number, number];
   };
   overlay: StandOverlay;
 }
 
 /**
- * Camera positions are placeholders — fine-tune them in dev mode:
+ * Camera positions/targets are placeholders — fine-tune them in dev mode:
  *   1. Temporarily re-enable <OrbitControls /> in experience.tsx
- *   2. Press "P" to log camera position to the console (dev only)
+ *   2. Press "P" to log camera position + lookAt target (dev only)
  *   3. Copy the logged values into the stand below
  *   4. Remove OrbitControls again
  */
 export const STANDS: Stand[] = [
   {
     id: "hero",
-    camera: { position: [0, 0, 10]},
+    camera: { position: [-0.7, 9.6, -4.75], target: [-1.1, 9.5, -14]},
     overlay: {
       type: "hero",
       title: "Frame of Reference",
@@ -34,7 +35,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-01",
-    camera: { position: [2.61, 12.43, 39.07]},
+    camera: { position: [2.12, 11.27, 3.17], target: [0, 0, 0]},
     overlay: {
       type: "section",
       index: "01",
@@ -44,7 +45,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-02",
-    camera: { position: [-8, 2, 6] },
+    camera: { position: [-8, 2, 6], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "02",
@@ -54,7 +55,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-03",
-    camera: { position: [3, 12, 5]},
+    camera: { position: [3, 12, 5], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "03",
@@ -64,7 +65,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-04",
-    camera: { position: [-5, 6, 9]},
+    camera: { position: [-5, 6, 9], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "04",
@@ -74,7 +75,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-05",
-    camera: { position: [6, 3, 7]},
+    camera: { position: [6, 3, 7], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "05",
@@ -84,7 +85,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-06",
-    camera: { position: [-7, 5, 6]},
+    camera: { position: [-7, 5, 6], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "06",
@@ -94,7 +95,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-07",
-    camera: { position: [4, 8, 6]},
+    camera: { position: [4, 8, 6], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "07",
@@ -104,7 +105,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-08",
-    camera: { position: [-4, 4, 10]},
+    camera: { position: [-4, 4, 10], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "08",
@@ -114,7 +115,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-09",
-    camera: { position: [7, 2, 8]},
+    camera: { position: [7, 2, 8], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "09",
@@ -124,7 +125,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-10",
-    camera: { position: [-6, 7, 7]},
+    camera: { position: [-6, 7, 7], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "10",
@@ -134,7 +135,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-11",
-    camera: { position: [5, 5, 9]},
+    camera: { position: [5, 5, 9], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "11",
@@ -144,7 +145,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-12",
-    camera: { position: [-3, 9, 6]},
+    camera: { position: [-3, 9, 6], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "12",
@@ -154,7 +155,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-13",
-    camera: { position: [2, 6, 10]},
+    camera: { position: [2, 6, 10], target: [0, 0, 0] },
     overlay: {
       type: "section",
       index: "13",
