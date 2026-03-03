@@ -36,16 +36,15 @@ export default function Experience() {
         position={[0, 34, 0]}
 		intensity={3}
       >
-	  {/* <Helper type={THREE.DirectionalLightHelper} args={[2, 'blue']} /> */}
 	  </directionalLight>
 	     <EffectComposer >
-          <N8AO quality="high" aoRadius={3.5} intensity={8} color="black"/>
+          <N8AO quality="high" aoRadius={3.2} intensity={8.5} color="black"/>
         </EffectComposer>
       <Suspense fallback={null}>
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0,0,0]} />
 		<Environment
         files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
-        environmentIntensity={0.47}
+        environmentIntensity={0.49}
       />
         {/* <Preload all /> */}
       </Suspense>
