@@ -63,7 +63,7 @@ export function RelativePuzzle(props: React.ComponentProps<'group'>) {
 
   useEffect(() => {
     Object.values(materials).forEach((mat) => {
-      mat.roughness = 0.27;
+      mat.roughness = 0.25;
       mat.envMapIntensity = 1;
       mat.needsUpdate = true;
     });

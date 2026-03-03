@@ -38,13 +38,13 @@ export default function Experience() {
       >
 	  </directionalLight>
 	     <EffectComposer >
-          <N8AO quality="high" aoRadius={3.2} intensity={8.5} color="black"/>
+          <N8AO quality="high" aoRadius={3.2} intensity={4} color="black" halfRes={false} />
         </EffectComposer>
       <Suspense fallback={null}>
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0,0,0]} />
 		<Environment
         files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
-        environmentIntensity={0.49}
+        environmentIntensity={0.30}
       />
         {/* <Preload all /> */}
       </Suspense>
