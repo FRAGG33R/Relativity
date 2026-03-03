@@ -41,7 +41,7 @@ export function CameraTrackingLight() {
         shadow-radius={15}
         intensity={1}
       >
-        <Helper type={THREE.DirectionalLightHelper} args={[1, "red"]} />
+        {/* <Helper type={THREE.DirectionalLightHelper} args={[1, "red"]} /> */}
       </directionalLight>
     </>
   );

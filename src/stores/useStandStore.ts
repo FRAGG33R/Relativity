@@ -23,10 +23,13 @@ export interface Stand {
  *   3. Copy the logged values into the stand below
  *   4. Remove OrbitControls again
  */
+//temp-data : stand-03 : position: [-1.3, 8, 3.17], target: [12, 31.9, -12]
+
 export const STANDS: Stand[] = [
   {
     id: "hero",
     camera: { position: [-0.7, 9.6, -4.75], target: [-1.1, 9.5, -14]},
+    // camera: { position: [-2.24, 9.17, -0.19], target: [24, 20, 25]},
     overlay: {
       type: "hero",
       title: "Frame of Reference",
@@ -45,7 +48,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-02",
-    camera: { position: [-8, 2, 6], target: [0, 0, 0] },
+    camera: { position: [-2.72, 9.17, 1.17], target: [11, 0.9, -10] },
     overlay: {
       type: "section",
       index: "02",
@@ -55,7 +58,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-03",
-    camera: { position: [3, 12, 5], target: [0, 0, 0] },
+    camera: {  position: [-2.24, 9.17, -0.19], target: [24, 20, 25] },
     overlay: {
       type: "section",
       index: "03",

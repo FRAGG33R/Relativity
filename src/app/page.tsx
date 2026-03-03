@@ -14,17 +14,17 @@ export default function Home() {
         <Scene />
       </div>
       <StandOverlayController />
-      {loaderDone && <div style={{ height: "100vh", position: "relative" }}>
+      {/* {loaderDone && <div style={{ height: "100vh", position: "relative" }}>
         <GhostCursor
-			color="#f8f1f4" //#d3c7b2
-			brightness={0.25} //0.45
+			color="#d3c7b2" //#d3c7b2
+			brightness={0.20} //0.45
 			trailLength={30}
 			inertia={0}
 			grainIntensity={0.12} //0.03
 			bloomRadius={0} //1
 			bloomThreshold={0}
 		/>
-      </div>}
+      </div>} */}
     </main>
   );
 }

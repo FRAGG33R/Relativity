@@ -23,20 +23,20 @@ export default function Experience() {
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 0.7,
       }}
-        camera={{ fov: 45, position: [0, 0, 10]}}
+        camera={{ fov: 45}}
       	shadows={{ type: THREE.VSMShadowMap }}
     >
       <color attach="background" args={["#000000"]} />
       <CameraController orbitRef={orbitRef} />
 	  <OrbitControls ref={orbitRef} enabled={false}/>
-      {process.env.NODE_ENV === 'development' && <axesHelper args={[5]} />}
+      {/* {process.env.NODE_ENV === 'development' && <axesHelper args={[5]} />} */}
       <CameraTrackingLight />
 	  <directionalLight
 		color={"#b09d71"}
         position={[0, 34, 0]}
 		intensity={3}
       >
-	  <Helper type={THREE.DirectionalLightHelper} args={[2, 'blue']} />
+	  {/* <Helper type={THREE.DirectionalLightHelper} args={[2, 'blue']} /> */}
 	  </directionalLight>
 	     <EffectComposer >
           <N8AO quality="high" aoRadius={3.5} intensity={8} color="black"/>
