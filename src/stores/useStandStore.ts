@@ -28,7 +28,7 @@ export interface Stand {
 export const STANDS: Stand[] = [
   {
     id: "hero",
-    // camera: { position:  [-1, 16.3, -0.4], target: [14, -80, -14]},
+    // camera: { position: [4, 11.3, -1], target: [-6, 1, -9]},
     camera: { position: [-0.7, 9.6, -4.75], target: [-1.1, 9.5, -14]},
     overlay: {
       type: "hero",
@@ -78,7 +78,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-05",
-    camera: { position: [6, 3, 7], target: [0, 0, 0] },
+    camera: { position: [4, 11.3, -1], target: [-6, 1, -9] },
     overlay: {
       type: "section",
       index: "05",

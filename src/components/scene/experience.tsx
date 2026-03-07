@@ -34,7 +34,7 @@ export default function Experience() {
 	  <directionalLight
 		color={"#b09d71"}
         position={[0, 34, 0]}
-		intensity={3}
+		intensity={1.9}
       >
 	  </directionalLight>
 	     <EffectComposer >

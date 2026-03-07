@@ -50,14 +50,12 @@ export function HeroSection() {
           style={{ animationDelay: "1s" }}
         />
 
-        {/* Description */}
+        {/* Description */}	
         <p
-          className="hero-reveal mt-6 max-w-[300px] font-mono text-[10px] md:text-[11px] tracking-[0.06em] text-stone/50 leading-[2.4]"
+          className="hero-reveal mt-6 font-mono text-[10px] md:text-[11px] tracking-[0.06em] text-stone/50 leading-[2.4]"
           style={{ animationDelay: "1.15s" }}
         >
-          An exploration of perspective
-          <br />
-          and partial truth
+          Every observer lives inside a different reality
         </p>
       </div>
 
