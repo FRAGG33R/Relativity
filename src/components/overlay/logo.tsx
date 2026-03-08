@@ -9,8 +9,8 @@ export function Logo({ onLogoClick }: LogoProps) {
         onClick={onLogoClick}
         className="pointer-events-auto cursor-pointer flex items-center gap-4 group"
       >
-        <span className="inline-block w-2 h-2 border border-stone/40 rotate-45 transition-all duration-500 group-hover:border-stone/70 group-hover:scale-110" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-stone/60 transition-colors duration-500 group-hover:text-stone/90">
+        <span className="inline-block w-2 h-2 border border-stone/50 rotate-45 transition-all duration-500 group-hover:border-stone/80 group-hover:scale-110" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-stone/70 transition-colors duration-500 group-hover:text-stone/90">
           Relativity
         </span>
       </button>

@@ -56,16 +56,16 @@ export function StandOverlayController() {
 
       {/* Stand counter — top right */}
       <div className="absolute top-10 right-10 md:right-12 flex items-center gap-3">
-        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/50">
+        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/60">
           {String(currentIndex + 1).padStart(2, "0")}
         </span>
-        <div className="w-5 h-px bg-stone/20" />
-        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/25">
+        <div className="w-5 h-px bg-stone/25" />
+        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/35">
           {String(STANDS.length).padStart(2, "0")}
         </span>
       </div>
       {/* Frame border — hero-style subtle edge */}
-      <div className="absolute inset-5 border border-white/6 pointer-events-none" />
+      <div className="absolute inset-5 border border-stone/8 pointer-events-none" />
 
       {/* Content area */}
       <div
@@ -99,8 +99,8 @@ export function StandOverlayController() {
             onClick={() => goToStand(i)}
             className={`transition-all duration-700 ease-out cursor-pointer ${
               i === currentIndex
-                ? "w-7 h-[2px] bg-stone/60"
-                : "w-3 h-px bg-stone/15 hover:bg-stone/30 hover:w-5"
+                ? "w-7 h-[2px] bg-stone/70"
+                : "w-3 h-px bg-stone/20 hover:bg-stone/40 hover:w-5"
             }`}
           />
         ))}

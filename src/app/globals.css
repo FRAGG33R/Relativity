@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: #0a0a0a;
+  --color-background: #0d0b09;
   --color-foreground: #ededed;
   --color-stone: #e8e4de;
   --color-stone-muted: #8a8580;
@@ -60,7 +60,7 @@ html {
 }
 
 body {
-  background: #0a0a0a;
+  background: #0d0b09;
   color: #ededed;
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow: hidden;
@@ -127,9 +127,9 @@ body {
 
 .scene-vignette {
   background:
-    linear-gradient(to top, rgba(10, 10, 10, 0.6) 0%, transparent 40%),
-    linear-gradient(to right, rgba(10, 10, 10, 0.35) 0%, transparent 50%),
-    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 20%, rgba(10, 10, 10, 0.5) 100%);
+    linear-gradient(to top, rgba(13, 11, 9, 0.65) 0%, transparent 35%),
+    linear-gradient(to right, rgba(13, 11, 9, 0.4) 0%, transparent 45%),
+    radial-gradient(ellipse 80% 70% at 50% 50%, transparent 25%, rgba(13, 11, 9, 0.55) 100%);
 }
 
 @keyframes hero-reveal {

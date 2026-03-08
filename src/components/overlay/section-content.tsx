@@ -63,35 +63,30 @@ export function SectionContent({
       <div className={`relative max-w-md ${textAlign} flex flex-col ${blockAlign}`}>
         {/* Large ghost number — hero-quality atmosphere */}
         <span
-          className={`absolute -top-24 font-serif text-[9rem] leading-none text-white/2.5 select-none pointer-events-none ${ghostAlign}`}
+          className={`absolute -top-24 font-serif text-[9rem] leading-none text-stone/3 select-none pointer-events-none ${ghostAlign}`}
         >
           {index}
         </span>
 
-        {/* Vertical accent line — matches hero */}
         <div
-          className={`w-px h-12 bg-linear-to-b from-stone/40 to-transparent mb-6 ${align === "center" ? "mx-auto" : ""}`}
+          className={`w-px h-12 bg-linear-to-b from-stone/50 to-transparent mb-6 ${align === "center" ? "mx-auto" : ""}`}
         />
 
-        {/* Overline — same as hero (The Relative Impossible) */}
-        <p className="font-mono text-[10px] md:text-[11.5px] tracking-[0.45em] text-stone/40 uppercase mb-5">
+        <p className="font-mono text-[10px] md:text-[11.5px] tracking-[0.45em] text-stone/50 uppercase mb-5">
           Stand {index}
         </p>
 
-        {/* Divider line — matches hero h-px w-24 */}
         <div
-          className={`h-px w-24 bg-stone/25 ${lineOrigin} ${
+          className={`h-px w-24 bg-stone/30 ${lineOrigin} ${
             align === "right" ? "ml-auto" : align === "center" ? "mx-auto" : ""
           }`}
         />
 
-        {/* Title — hero title typography (font-extralight uppercase) */}
-        <h2 className="mt-6 font-sans text-[clamp(1.6rem,3.5vw,2.75rem)] font-extralight uppercase tracking-[0.12em] text-stone/90 leading-[1.1]">
+        <h2 className="mt-6 font-sans text-[clamp(1.6rem,3.5vw,2.75rem)] font-extralight uppercase tracking-[0.12em] text-stone leading-[1.1]">
           {title}
         </h2>
 
-        {/* Body — hero description style (font-mono, stone/50, tight tracking) */}
-        <p className="mt-6 font-mono text-[10px] md:text-[11px] tracking-[0.06em] text-stone/50 leading-[2.4] max-w-[320px]">
+        <p className="mt-6 font-mono text-[10px] md:text-[11px] tracking-[0.06em] text-stone/60 leading-[2.4] max-w-[320px]">
           {body}
         </p>
       </div>
