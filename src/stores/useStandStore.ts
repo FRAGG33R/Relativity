@@ -28,7 +28,7 @@ export interface Stand {
 export const STANDS: Stand[] = [
   {
     id: "hero",
-    // camera: {position: [-0.5, 15, 2.7], target: [-6, 0, -40]},
+    // camera: { position: [-1.8, 16, 24], target: [-2, 10, 10]},
     camera: { position: [-0.7, 9.6, -4.75], target: [-1.1, 9.5, -14]},
     overlay: {
       type: "hero",
@@ -108,7 +108,7 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-08",
-    camera: { position: [-4, 4, 10], target: [0, 0, 0] },
+    camera: {position: [0.5, 16.8, -1.3], target: [-19, -150, 14]},
     overlay: {
       type: "section",
       index: "08",
@@ -118,52 +118,12 @@ export const STANDS: Stand[] = [
   },
   {
     id: "stand-09",
-    camera: { position: [7, 2, 8], target: [0, 0, 0] },
+    camera: { position: [-1.8, 16, 24], target: [-2, 10, 10]},
     overlay: {
       type: "section",
       index: "09",
       title: "The Missing View",
       body: "What you cannot see from here is not absent. It is elsewhere, required by another stand. The stand teaches humility: your view is always one view. The rest is inference, or faith.",
-    },
-  },
-  {
-    id: "stand-10",
-    camera: { position: [-6, 7, 7], target: [0, 0, 0] },
-    overlay: {
-      type: "section",
-      index: "10",
-      title: "Boundary",
-      body: "The edge of what you can see is not the edge of what is. The stand marks a boundary between the visible and the merely implied. To step to the next stand is to redraw that line.",
-    },
-  },
-  {
-    id: "stand-11",
-    camera: { position: [5, 5, 9], target: [0, 0, 0] },
-    overlay: {
-      type: "section",
-      index: "11",
-      title: "Illusion",
-      body: "From this angle the impossible looks inevitable. The stand does not break the illusion\u2009—\u2009it deepens it. You are asked not to solve it but to inhabit the moment when it almost makes sense.",
-    },
-  },
-  {
-    id: "stand-12",
-    camera: { position: [-3, 9, 6], target: [0, 0, 0] },
-    overlay: {
-      type: "section",
-      index: "12",
-      title: "The Next Stand",
-      body: "There is always another position. Another stand. Another truth that does not replace this one but stands beside it. The journey is not toward a single answer but through many coherent, incompatible views.",
-    },
-  },
-  {
-    id: "stand-13",
-    camera: { position: [2, 6, 10], target: [0, 0, 0] },
-    overlay: {
-      type: "section",
-      index: "13",
-      title: "Frame of Reference",
-      body: "You began with a frame. You passed through thirteen stands. Each was a frame. The relative impossible is not a puzzle to be solved. It is an invitation to hold many frames at once\u2009—\u2009and to let go.",
     },
   },
 ];
