@@ -54,17 +54,25 @@ export function RelativePuzzle(props: React.ComponentProps<'group'>) {
   }, [boxTexture])
 
   const boxMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
+    return new THREE.MeshPhysicalMaterial({
       map: boxTexture,
-      roughness: 0.3,
-      envMapIntensity: 1,
+      roughness: 0.35,
+      metalness: 0.05,
+      envMapIntensity: 0.8,
+      clearcoat: 0.15,
+      clearcoatRoughness: 0.4,
     })
   }, [boxTexture])
 
   useEffect(() => {
     Object.values(materials).forEach((mat) => {
-      mat.roughness = 0.25;
-      mat.envMapIntensity = 1;
+      mat.roughness = 0.28;
+      mat.metalness = 0.02;
+      mat.envMapIntensity = 0.7;
+      if ("clearcoat" in mat) {
+        (mat as THREE.MeshPhysicalMaterial).clearcoat = 0.1;
+        (mat as THREE.MeshPhysicalMaterial).clearcoatRoughness = 0.5;
+      }
       mat.needsUpdate = true;
     });
   }, [materials]);
