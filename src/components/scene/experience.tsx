@@ -44,11 +44,10 @@ export default function Experience() {
 
       {/* Top-down fill — warm, soft spread */}
       <directionalLight
-        color="#b59c76"
+        color="#ebd2ae"
         position={[0, 36, 0]}
-        intensity={1.6}
+        intensity={0.8}
       />
-
       {/* Low warm accent from front-below for under-surface glow */}
       <pointLight
         color="#d4a050"
@@ -89,7 +88,7 @@ export default function Experience() {
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0, 0, 0]} />
         <Environment
           files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
-          environmentIntensity={0.32}
+          environmentIntensity={0.25}
         />
       </Suspense>
     </Canvas>

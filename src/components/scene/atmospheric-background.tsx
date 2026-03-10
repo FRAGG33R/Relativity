@@ -77,11 +77,15 @@ void main() {
   float vig = smoothstep(0.75, 0.2, dist);
   col *= mix(0.55, 1.0, vig);
 
+  // --- Slightly reduce brightness overall (multiply by ~0.92) ---
+  col *= 0.65;
+
   col = max(col, 0.0);
 
   gl_FragColor = vec4(col, 1.0);
 }
 `;
+
 
 export function AtmosphericBackground() {
   const matRef = useRef<THREE.ShaderMaterial>(null);
