@@ -25,9 +25,9 @@ export function CameraTrackingLight() {
 
     // Key light: warm golden, follows camera orbit at an offset angle
     keyRef.current.position.set(
-      _dir.x * 18 + _dir.z * 6,
+      _dir.x * 15 + _dir.z * 3,
       28,
-      _dir.z * 18 - _dir.x * 6
+      _dir.z * 15 - _dir.x * 3
     );
     keyRef.current.target.position.set(0, 6, 0);
     keyRef.current.target.updateMatrixWorld();

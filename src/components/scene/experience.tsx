@@ -9,26 +9,27 @@ import { CameraTrackingLight } from "./camera-tracking-light";
 import { CameraController } from "./camera-controller";
 import { AtmosphericBackground } from "./atmospheric-background";
 import {
-  Bloom,
   EffectComposer,
   N8AO,
   Vignette,
   ToneMapping,
   BrightnessContrast,
-  HueSaturation,
 } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import { useStandStore, STANDS } from "@/stores/useStandStore";
 
 export default function Experience() {
   const orbitRef = useRef<OrbitControlsImpl | null>(null);
+  const currentIndex = useStandStore((s) => s.currentIndex);
+  const isHero = STANDS[currentIndex]?.overlay.type === "hero";
 
   return (
     <Canvas
       dpr={[1, 2]}
       style={{ width: "100%", height: "100%" }}
       gl={{
-        antialias: true,
+        antialias: false,
         powerPreference: "high-performance",
         toneMapping: THREE.NoToneMapping,
         outputColorSpace: THREE.SRGBColorSpace,
@@ -67,12 +68,15 @@ export default function Experience() {
           halfRes={false}
         />
 
-        <BrightnessContrast brightness={-0.04} contrast={0.04} />
+        <BrightnessContrast
+          brightness={isHero ? 0 : -0.04}
+          contrast={isHero ? 0 : 0.04}
+        />
         <ToneMapping mode={ToneMappingMode.OPTIMIZED_CINEON}/>
         <Vignette
           eskil={false}
-          offset={0.15}
-          darkness={1.1}
+          offset={isHero ? 0.1 : 0.15}
+          darkness={isHero ? 0.5 : 1}
         />
       </EffectComposer>
 
@@ -80,7 +84,7 @@ export default function Experience() {
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0, 0, 0]} />
         <Environment
           files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
-          environmentIntensity={0.14}
+          environmentIntensity={0.15}
         />
       </Suspense>
     </Canvas>
