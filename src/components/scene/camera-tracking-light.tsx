@@ -44,13 +44,12 @@ export function CameraTrackingLight() {
 
   return (
     <>
-      {/* Key light — warm golden, main shadow caster */}
       <directionalLight
         castShadow
         ref={keyRef}
-        color="#e8c478"
+        color="#a18f68"
         position={[2.5, 28, 5]}
-        intensity={2.8}
+        intensity={1.4}
         shadow-mapSize={[2048, 2048]}
         shadow-camera-near={0.5}
         shadow-camera-far={80}
@@ -63,12 +62,11 @@ export function CameraTrackingLight() {
         shadow-blurSamples={16}
       />
 
-      {/* Rim / back light — cooler amber, subtle edge definition */}
       <directionalLight
         ref={rimRef}
-        color="#c4a265"
+        color="#bda880"
         position={[-10, 18, -8]}
-        intensity={0.9}
+        intensity={0.5}
       />
     </>
   );

@@ -40,12 +40,11 @@ export default function Experience() {
       <CameraController orbitRef={orbitRef} />
       <OrbitControls ref={orbitRef} enabled={false} />
 
-      {/* ── Lighting rig ── */}
       <CameraTrackingLight />
 
       {/* Top-down fill — warm, soft spread */}
       <directionalLight
-        color="#b09060"
+        color="#b59c76"
         position={[0, 36, 0]}
         intensity={1.6}
       />
@@ -59,9 +58,6 @@ export default function Experience() {
         decay={2}
       />
 
-      {/* Deep ambient — very dark warm so shadows aren't pure black */}
-      <ambientLight color="#1a1510" intensity={0.25} />
-
       {/* Hemisphere light for subtle sky/ground color bleed */}
       <hemisphereLight
         color="#4a3a28"
@@ -72,21 +68,15 @@ export default function Experience() {
       {/* ── Post-processing stack ── */}
       <EffectComposer multisampling={0}>
         <N8AO
-          quality="ultra"
+          quality="high"
           aoRadius={4}
-          intensity={4.5}
+          intensity={4}
           distanceFalloff={1.2}
           color="#0a0806"
           halfRes={false}
         />
-        <Bloom
-          intensity={0.25}
-          luminanceThreshold={0.6}
-          luminanceSmoothing={0.9}
-          mipmapBlur
-        />
-        <BrightnessContrast brightness={-0.04} contrast={0.12} />
-        <HueSaturation saturation={-0.08} />
+
+        <BrightnessContrast brightness={-0.04} contrast={0.1} />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
         <Vignette
           eskil={false}
@@ -99,7 +89,7 @@ export default function Experience() {
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0, 0, 0]} />
         <Environment
           files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
-          environmentIntensity={0.3}
+          environmentIntensity={0.32}
         />
       </Suspense>
     </Canvas>
