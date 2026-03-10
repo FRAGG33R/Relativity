@@ -43,19 +43,11 @@ export default function Experience() {
       <CameraTrackingLight />
 
       {/* Top-down fill — warm, soft spread */}
-      <directionalLight
-        color="#ebd2ae"
-        position={[0, 36, 0]}
-        intensity={0.8}
-      />
-      {/* Low warm accent from front-below for under-surface glow */}
-      <pointLight
-        color="#d4a050"
-        position={[0, 2, 8]}
-        intensity={12}
-        distance={30}
-        decay={2}
-      />
+		<directionalLight
+			color="#ebd2ae"
+			position={[0, 36, 0]}
+			intensity={0.5}
+		/>
 
       {/* Hemisphere light for subtle sky/ground color bleed */}
       <hemisphereLight
@@ -69,14 +61,14 @@ export default function Experience() {
         <N8AO
           quality="high"
           aoRadius={4}
-          intensity={4}
+          intensity={3}
           distanceFalloff={1.2}
           color="#0a0806"
           halfRes={false}
         />
 
-        <BrightnessContrast brightness={-0.04} contrast={0.1} />
-        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+        <BrightnessContrast brightness={-0.04} contrast={0.04} />
+        <ToneMapping mode={ToneMappingMode.OPTIMIZED_CINEON}/>
         <Vignette
           eskil={false}
           offset={0.15}
@@ -88,7 +80,7 @@ export default function Experience() {
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0, 0, 0]} />
         <Environment
           files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
-          environmentIntensity={0.25}
+          environmentIntensity={0.14}
         />
       </Suspense>
     </Canvas>

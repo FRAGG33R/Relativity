@@ -47,9 +47,9 @@ export function CameraTrackingLight() {
       <directionalLight
         castShadow
         ref={keyRef}
-        color="#a18f68"
+        color="#7a6c4c"
         position={[2.5, 28, 5]}
-        intensity={1.4}
+        intensity={2}
         shadow-mapSize={[2048, 2048]}
         shadow-camera-near={0.5}
         shadow-camera-far={80}
@@ -64,9 +64,9 @@ export function CameraTrackingLight() {
 
       <directionalLight
         ref={rimRef}
-        color="#bda880"
+        color="#877656"
         position={[-10, 18, -8]}
-        intensity={0.5}
+        intensity={0.43}
       />
     </>
   );
