@@ -17,12 +17,9 @@ import {
 } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { useStandStore, STANDS } from "@/stores/useStandStore";
 
 export default function Experience() {
   const orbitRef = useRef<OrbitControlsImpl | null>(null);
-  const currentIndex = useStandStore((s) => s.currentIndex);
-  const isHero = STANDS[currentIndex]?.overlay.type === "hero";
 
   return (
     <Canvas
@@ -47,7 +44,7 @@ export default function Experience() {
 		<directionalLight
 			color="#ebd2ae"
 			position={[0, 36, 0]}
-			intensity={0.5}
+			intensity={0.4}
 		/>
 
       {/* Hemisphere light for subtle sky/ground color bleed */}
@@ -69,14 +66,14 @@ export default function Experience() {
         />
 
         <BrightnessContrast
-          brightness={isHero ? 0 : -0.04}
-          contrast={isHero ? 0 : 0.04}
+          brightness={-0.04}
+          contrast={0.04}
         />
         <ToneMapping mode={ToneMappingMode.OPTIMIZED_CINEON}/>
         <Vignette
           eskil={false}
-          offset={isHero ? 0.1 : 0.15}
-          darkness={isHero ? 0.5 : 1}
+          offset={0.15}
+          darkness={1}
         />
       </EffectComposer>
 
@@ -84,7 +81,7 @@ export default function Experience() {
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0, 0, 0]} />
         <Environment
           files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
-          environmentIntensity={0.15}
+          environmentIntensity={0.25}
         />
       </Suspense>
     </Canvas>

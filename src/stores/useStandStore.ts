@@ -42,8 +42,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "01",
-      title: "The Observer",
-      body: "You are not outside the arrangement. Where you stand decides what exists. The stand does not explain itself\u2009—\u2009it reveals only what your position allows.",
+      title: "Begin with the first stairs",
+      body: "Start here. Your mind will choose which way is 'up'.",
     },
   },
   {
@@ -52,8 +52,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "02",
-      title: "Singular Point",
-      body: "One place, one angle, one version of the truth. From here the impossible looks coherent. Move, and the coherence slips. The stand is a permission to believe\u2009—\u2009for a moment.",
+      title: "Change perspective",
+      body: "Shift your frame; the same structure becomes a different truth.",
     },
   },
   {
@@ -62,8 +62,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "03",
-      title: "Conflict",
-      body: "Two truths can contradict and both hold. The stand does not resolve them\u2009—\u2009it holds the tension. Bias is not a flaw of perception. It is perception itself, seen from another stand.",
+      title: "Get an overview",
+      body: "Zoom out—clarity arrives, but certainty quietly starts to dissolve.",
     },
   },
   {
@@ -72,8 +72,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "04",
-      title: "Structure",
-      body: "Beneath apparent chaos lies geometry that refuses to close. The stand offers a frame in which the impossible seems inevitable. Structure is not fixed\u2009—\u2009it is relational. So is meaning.",
+      title: "Defy gravity",
+      body: "Watch gravity hesitate; it obeys viewpoint more than physics.",
     },
   },
   {
@@ -82,8 +82,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "05",
-      title: "The Hidden Face",
-      body: "What you see from this stand is all you get. The other faces exist only when you move. The stand is a reminder: the whole is never given. It is promised, then withdrawn.",
+      title: "This does not look well built",
+      body: "You call it broken because your rules were never universal.",
     },
   },
   {
@@ -92,8 +92,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "06",
-      title: "Partial Truth",
-      body: "Every description is a stand\u2014a place from which something is true. From here, the staircase ascends. From there, it descends. The stand does not lie. It withholds.",
+      title: "I told you!",
+      body: "You were warned: conclusions come fast, and understanding comes late.",
     },
   },
   {
@@ -102,8 +102,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "07",
-      title: "Limitation of the Eye",
-      body: "The puzzle is not the object. The puzzle is that you have only one pair of eyes, one position, one now. The stand is that position made visible\u2009—\u2009and therefore questionable.",
+      title: "Yeah yeah… defy gravity?",
+      body: "Mock it if you want—then notice you're already adapting.",
     },
   },
   {
@@ -112,8 +112,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "08",
-      title: "Relativity",
-      body: "Reality changes depending on where you stand. This stand is one of fourteen. Each is complete. None is the whole. The impossibility is not in the object but in the desire to see every stand at once.",
+      title: "Looks relative impossible to me",
+      body: "Impossible is a label you give what you can't yet reconcile.",
     },
   },
   {
@@ -122,8 +122,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "09",
-      title: "The Missing View",
-      body: "What you cannot see from here is not absent. It is elsewhere, required by another stand. The stand teaches humility: your view is always one view. The rest is inference, or faith.",
+      title: "Final reveal: the bigger picture",
+      body: "Now see the bigger picture: you were inside a puzzle all along.",
     },
   },
 ];

@@ -60,10 +60,9 @@ export function SectionContent({
         willChange: "opacity, transform",
       }}
     >
-      <div className={`relative max-w-md ${textAlign} flex flex-col ${blockAlign}`}>
-        {/* Large ghost number — hero-quality atmosphere */}
+      <div className={`relative max-w-xl ${textAlign} flex flex-col ${blockAlign}`}>
         <span
-          className={`absolute -top-24 font-serif text-[9rem] leading-none text-stone/3 select-none pointer-events-none ${ghostAlign}`}
+          className={`absolute -top-28 font-serif text-[10rem] leading-none text-stone/3 select-none pointer-events-none ${ghostAlign}`}
         >
           {index}
         </span>
@@ -82,11 +81,11 @@ export function SectionContent({
           }`}
         />
 
-        <h2 className="mt-6 font-sans text-[clamp(1.6rem,3.5vw,2.75rem)] font-extralight uppercase tracking-[0.12em] text-stone leading-[1.1]">
+        <h2 className="mt-6 font-sans text-[clamp(1.25rem,2.2vw,2rem)] font-extralight uppercase tracking-[0.08em] text-stone leading-[1.15]">
           {title}
         </h2>
 
-        <p className="mt-6 font-mono text-[10px] md:text-[11px] tracking-[0.06em] text-stone/60 leading-[2.4] max-w-[320px]">
+        <p className="mt-6 font-mono text-[14px] md:text-[16px] tracking-[0.04em] text-stone/55 leading-loose max-w-[440px]">
           {body}
         </p>
       </div>
