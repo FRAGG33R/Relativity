@@ -8,7 +8,7 @@ Source: https://sketchfab.com/3d-models/the-relative-impossible-3d-puzzle-21144a
 Title: THE relative IMPOSSIBLE 3D PUZZLE
 */
 
-import * as THREE from 'three'
+import { Mesh, MeshPhysicalMaterial, MeshStandardMaterial, SRGBColorSpace } from 'three'
 import React, { useEffect, useMemo, useRef } from 'react'
 import { useGLTF, useTexture } from '@react-three/drei'
 import { GLTF } from 'three-stdlib'
@@ -16,12 +16,12 @@ import { useThree } from '@react-three/fiber'
 
 type GLTFResult = GLTF & {
   nodes: {
-    shell_7_mat4_0: THREE.Mesh
-    ['Box001_22_-_Default_0']: THREE.Mesh
+    shell_7_mat4_0: Mesh
+    ['Box001_22_-_Default_0']: Mesh
   }
   materials: {
-    mat4: THREE.MeshStandardMaterial
-    ['22_-_Default']: THREE.MeshStandardMaterial | THREE.MeshPhysicalMaterial
+    mat4: MeshStandardMaterial
+    ['22_-_Default']: MeshPhysicalMaterial
   }
   animations: any[]
 }
@@ -49,12 +49,12 @@ export function RelativePuzzle(props: React.ComponentProps<'group'>) {
 
   useEffect(() => {
     boxTexture.flipY = true
-    boxTexture.colorSpace = THREE.SRGBColorSpace
+    boxTexture.colorSpace = SRGBColorSpace
     boxTexture.needsUpdate = true
   }, [boxTexture])
 
   const boxMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
+    return new MeshStandardMaterial({
       map: boxTexture,
       roughness: 0.3,
       envMapIntensity: 1,
@@ -76,5 +76,5 @@ export function RelativePuzzle(props: React.ComponentProps<'group'>) {
     </group>
   )
 }
-// useGLTF.preload('/Models/relative_puzzle-transformed.glb')
+useGLTF.preload('/Models/relative_puzzle-transformed.glb')
 

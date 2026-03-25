@@ -1,9 +1,8 @@
 "use client";
 
-import * as THREE from "three";
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-
+import { ShaderMaterial } from "three";
 const vertexShader = `
 varying vec2 vUv;
 void main() {
@@ -88,7 +87,7 @@ void main() {
 
 
 export function AtmosphericBackground() {
-  const matRef = useRef<THREE.ShaderMaterial>(null);
+  const matRef = useRef<ShaderMaterial>(null);
 
   const uniforms = useMemo(
     () => ({
@@ -97,9 +96,16 @@ export function AtmosphericBackground() {
     [],
   );
 
+  // Update uTime uniform only every N frames for efficiency, since drift & grain are slow.
+  const frameSkip = 6; // Update every 6 frames (~10fps at 60fps)
+  const frameCount = useRef(0);
+
   useFrame((_, delta) => {
-    if (matRef.current) {
-      matRef.current.uniforms.uTime.value += delta;
+    frameCount.current++;
+    if (frameCount.current % frameSkip === 0) {
+      if (matRef.current) {
+        matRef.current.uniforms.uTime.value += delta * frameSkip;
+      }
     }
   });
 

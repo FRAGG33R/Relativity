@@ -1,8 +1,9 @@
-import * as THREE from "three";
+
 import { useRef, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import { Vector3 } from "three";
 
-const _dir = new THREE.Vector3();
+const _dir = new Vector3();
 
 export function CameraTrackingLight() {
   const keyRef = useRef<any>(null);
@@ -59,7 +60,7 @@ export function CameraTrackingLight() {
         shadow-camera-bottom={-18}
         shadow-bias={-0.0005}
         shadow-radius={8}
-        shadow-blurSamples={16}
+        shadow-blurSamples={8}
       />
 
       <directionalLight

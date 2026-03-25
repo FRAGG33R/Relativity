@@ -1,6 +1,4 @@
-"use client";
-
-import * as THREE from "three";
+import { NoToneMapping, SRGBColorSpace, VSMShadowMap } from "three";
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useRef } from "react";
 import { Environment, OrbitControls } from "@react-three/drei";
@@ -23,16 +21,16 @@ export default function Experience() {
 
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={[1, 1]}
       style={{ width: "100%", height: "100%" }}
       gl={{
         antialias: false,
         powerPreference: "high-performance",
-        toneMapping: THREE.NoToneMapping,
-        outputColorSpace: THREE.SRGBColorSpace,
+        toneMapping: NoToneMapping,
+        outputColorSpace: SRGBColorSpace,
       }}
       camera={{ fov: 45 }}
-      shadows={{ type: THREE.VSMShadowMap }}
+      shadows={{ type: VSMShadowMap }}
     >
       <AtmosphericBackground />
       <CameraController orbitRef={orbitRef} />
@@ -57,14 +55,13 @@ export default function Experience() {
       {/* ── Post-processing stack ── */}
       <EffectComposer multisampling={0}>
         <N8AO
-          quality="high"
+          quality="low"
           aoRadius={4}
-          intensity={3}
+          intensity={2.5}
           distanceFalloff={1.2}
           color="#0a0806"
           halfRes={false}
         />
-
         <BrightnessContrast
           brightness={-0.04}
           contrast={0.04}
@@ -76,11 +73,11 @@ export default function Experience() {
           darkness={1}
         />
       </EffectComposer>
-
       <Suspense fallback={null}>
         <RelativePuzzle rotation={[0, Math.PI, 0]} position={[0, 0, 0]} />
         <Environment
-          files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/monochrome_studio_02_4k.hdr"
+          files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/monochrome_studio_02_1k.hdr"
+		  
           environmentIntensity={0.25}
         />
       </Suspense>

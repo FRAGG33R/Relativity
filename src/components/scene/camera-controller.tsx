@@ -1,10 +1,10 @@
 "use client";
 
-import * as THREE from "three";
 import { useRef, useEffect, useCallback } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { STANDS, useStandStore } from "@/stores/useStandStore";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import { MathUtils, Vector3 } from "three";
 
 const TRANSITION_DURATION = 1.8;
 const ARC_HEIGHT_BASE = 0.4;
@@ -36,12 +36,12 @@ function easeLookAt(t: number): number {
 }
 
 function bezierQuad(
-  out: THREE.Vector3,
-  a: THREE.Vector3,
-  ctrl: THREE.Vector3,
-  b: THREE.Vector3,
+  out: Vector3,
+  a: Vector3,
+  ctrl: Vector3,
+  b: Vector3,
   t: number,
-): THREE.Vector3 {
+): Vector3 {
   const u = 1 - t;
   out.x = u * u * a.x + 2 * u * t * ctrl.x + t * t * b.x;
   out.y = u * u * a.y + 2 * u * t * ctrl.y + t * t * b.y;
@@ -53,11 +53,11 @@ interface TransitionState {
   active: boolean;
   elapsed: number;
   duration: number;
-  fromPos: THREE.Vector3;
-  toPos: THREE.Vector3;
-  arcCtrl: THREE.Vector3;
-  fromLook: THREE.Vector3;
-  toLook: THREE.Vector3;
+  fromPos: Vector3;
+  toPos: Vector3;
+  arcCtrl: Vector3;
+  fromLook: Vector3;
+  toLook: Vector3;
 }
 
 export function CameraController({
@@ -71,19 +71,19 @@ export function CameraController({
     active: false,
     elapsed: 0,
     duration: TRANSITION_DURATION,
-    fromPos: new THREE.Vector3(),
-    toPos: new THREE.Vector3(),
-    arcCtrl: new THREE.Vector3(),
-    fromLook: new THREE.Vector3(),
-    toLook: new THREE.Vector3(),
+    fromPos: new Vector3(),
+    toPos: new Vector3(),
+    arcCtrl: new Vector3(),
+    fromLook: new Vector3(),
+    toLook: new Vector3(),
   });
 
-  const currentLookAt = useRef(new THREE.Vector3(...STANDS[0].camera.target));
+  const currentLookAt = useRef(new Vector3(...STANDS[0].camera.target));
   const prevIndex = useRef(0);
   const idleTime = useRef(0);
   const debugPaused = useRef(false);
-  const _pos = useRef(new THREE.Vector3());
-  const _look = useRef(new THREE.Vector3());
+  const _pos = useRef(new Vector3());
+  const _look = useRef(new Vector3());
 
   useEffect(() => {
     const stand = STANDS[0];
@@ -106,7 +106,7 @@ export function CameraController({
       const dist = s.fromPos.distanceTo(s.toPos);
       s.arcCtrl.y += ARC_HEIGHT_BASE + dist * ARC_HEIGHT_PER_DIST;
 
-      s.duration = THREE.MathUtils.clamp(
+      s.duration = MathUtils.clamp(
         TRANSITION_DURATION + dist * 0.04,
         1.4,
         2.6,

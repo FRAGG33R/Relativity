@@ -15,6 +15,7 @@ export function SectionContent({
   translateY,
   align,
 }: SectionContentProps) {
+	
   const wrapperAlign = {
     left: "justify-start",
     center: "justify-center",
