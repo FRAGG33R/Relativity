@@ -214,7 +214,7 @@ body {
     filter: blur(10px);
   }
   to {
-    opacity: 0.08;
+    opacity: var(--ghost-opacity, 0.1);
     letter-spacing: 0;
     filter: blur(0);
   }
@@ -226,6 +226,10 @@ body {
     ghost-reveal 1.8s cubic-bezier(0.2, 0.9, 0.25, 1) forwards,
     ghost-float 9s ease-in-out 1.8s infinite;
   will-change: transform, opacity;
+}
+
+.ghost-numeral-high-opacity {
+  --ghost-opacity: 0.35;
 }
 
 @keyframes horizon-sweep {

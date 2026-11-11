@@ -26,6 +26,7 @@ export function SectionContent({
   total,
 }: SectionContentProps) {
   const subtitle = CHAPTER_SUBTITLE[index] ?? "Observation";
+  const highOpacityStand = ["02", "05", "08"].includes(index);
 
   const wrapperAlign = {
     left: "justify-start",
@@ -70,7 +71,7 @@ export function SectionContent({
       >
         {/* Ghost numeral — floating watermark */}
         <span
-          className={`ghost-numeral absolute font-serif italic text-[clamp(9rem,14vw,16rem)] leading-none text-stone select-none pointer-events-none ${ghostOffset}`}
+          className={`ghost-numeral ${highOpacityStand ? "ghost-numeral-high-opacity" : ""} absolute font-serif italic text-[clamp(9rem,14vw,16rem)] leading-none text-stone select-none pointer-events-none ${ghostOffset}`}
           style={{ fontFamily: "var(--font-eb-garamond), serif" }}
           aria-hidden
         >
@@ -88,12 +89,12 @@ export function SectionContent({
           className="section-reveal flex items-center gap-3 mb-5"
           style={{ animationDelay: "0.4s" }}
         >
-          <span className="font-mono text-[10px] tracking-[0.4em] text-stone/50 uppercase">
+          <span className="font-mono text-[14px] tracking-[0.4em] text-stone/60 uppercase">
             Frame {index}
           </span>
-          <span className="w-3 h-px bg-stone/25" />
+          <span className="w-3 h-px bg-stone/45" />
           <span
-            className="text-[12px] tracking-[0.08em] text-stone/65 italic lowercase"
+            className="text-[14px] tracking-[0.04em] text-stone/75 italic lowercase"
             style={{ fontFamily: "var(--font-eb-garamond), serif" }}
           >
             {subtitle}
