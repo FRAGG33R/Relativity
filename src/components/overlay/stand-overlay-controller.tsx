@@ -7,10 +7,6 @@ import { Logo } from "./logo";
 import { HeroSection } from "./hero-section";
 import { SectionContent } from "./section-content";
 
-const SECTION_STANDS = STANDS.filter((s) => s.overlay.type === "section");
-const SECTION_NAMES = SECTION_STANDS.map(
-  (s) => s.overlay.title,
-) as readonly string[];
 const ALIGN: ("left" | "center" | "right")[] = ["left", "center", "right"];
 const CONTENT_FADE_MS = 400;
 
@@ -45,6 +41,7 @@ export function StandOverlayController() {
 
   const stand = STANDS[displayedIndex];
   const contentVisible = !isTransitioning && displayedIndex === currentIndex;
+  const isHero = stand.overlay.type === "hero";
 
   return (
     <div className="fixed inset-0 z-10 pointer-events-none">
@@ -54,17 +51,23 @@ export function StandOverlayController() {
       {/* Logo */}
       <Logo onLogoClick={() => goToStand(0)} />
 
-      {/* Stand counter — top right */}
-      <div className="absolute top-10 right-10 md:right-12 flex items-center gap-3">
-        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/60">
-          {String(currentIndex + 1).padStart(2, "0")}
+      {/* Top-right frame counter */}
+      <div className="absolute top-10 right-10 md:right-12 flex flex-col items-end gap-2">
+        <span className="font-mono text-[9px] tracking-[0.45em] text-stone/35 uppercase">
+          Frame
         </span>
-        <div className="w-5 h-px bg-stone/25" />
-        <span className="font-mono text-[11px] tracking-[0.25em] text-stone/35">
-          {String(STANDS.length).padStart(2, "0")}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[11px] tracking-[0.25em] text-stone/70">
+            {String(currentIndex).padStart(2, "0")}
+          </span>
+          <div className="w-5 h-px bg-stone/25" />
+          <span className="font-mono text-[11px] tracking-[0.25em] text-stone/35">
+            {String(STANDS.length - 1).padStart(2, "0")}
+          </span>
+        </div>
       </div>
-      {/* Frame border — hero-style subtle edge */}
+
+      {/* Frame border — subtle edge */}
       <div className="absolute inset-5 border border-stone/8 pointer-events-none" />
 
       {/* Content area */}
@@ -75,35 +78,51 @@ export function StandOverlayController() {
           transitionDuration: `${CONTENT_FADE_MS}ms`,
         }}
       >
-        {stand.overlay.type === "hero" ? (
+        {isHero ? (
           <HeroSection />
         ) : (
           <div className="absolute inset-0 flex items-center">
             <SectionContent
+              key={displayedIndex}
               index={stand.overlay.index!}
               title={stand.overlay.title}
               body={stand.overlay.body}
-              opacity={1}
-              translateY={0}
               align={ALIGN[(displayedIndex - 1) % ALIGN.length]}
+              total={STANDS.length}
             />
           </div>
         )}
       </div>
 
-      {/* Stand indicator dashes */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2.5 pointer-events-auto">
-        {STANDS.map((s, i) => (
-          <button
-            key={s.id}
-            onClick={() => goToStand(i)}
-            className={`transition-all duration-700 ease-out cursor-pointer ${
-              i === currentIndex
-                ? "w-7 h-[2px] bg-stone/70"
-                : "w-3 h-px bg-stone/20 hover:bg-stone/40 hover:w-5"
-            }`}
-          />
-        ))}
+      {/* Stand indicator dashes with horizon line */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-auto">
+        <div className="relative flex items-center gap-2.5 px-8">
+          {/* Horizon line behind dashes */}
+          <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 horizon-sweep bg-linear-to-r from-transparent via-stone/15 to-transparent" />
+
+          {STANDS.map((s, i) => {
+            const active = i === currentIndex;
+            return (
+              <button
+                key={s.id}
+                onClick={() => goToStand(i)}
+                aria-label={`Go to ${s.overlay.title}`}
+                className="group relative cursor-pointer p-1 -m-1"
+              >
+                <span
+                  className={`block transition-all duration-700 ease-out ${
+                    active
+                      ? "w-7 h-[2px] bg-stone/75"
+                      : "w-3 h-px bg-stone/25 group-hover:bg-stone/50 group-hover:w-5"
+                  }`}
+                />
+                {active && (
+                  <span className="absolute left-1/2 -translate-x-1/2 -top-2 w-1 h-1 rounded-full bg-stone/60" />
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

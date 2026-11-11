@@ -1,5 +1,5 @@
 import { useProgress } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type LoaderPhase = "loading" | "exiting" | "done";
 
@@ -104,7 +104,7 @@ export function useLoaderController({
     exitTimerRef.current = window.setTimeout(() => {
       setPhase("done");
 
-      if (!finishedCalledRef.current) {
+    if (!finishedCalledRef.current) {
         finishedCalledRef.current = true;
         onFinished();
       }

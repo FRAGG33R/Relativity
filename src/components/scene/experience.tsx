@@ -13,13 +13,13 @@ import {
   ToneMapping,
   BrightnessContrast,
   SSAO,
-  SMAA	
+  SMAA
 } from "@react-three/postprocessing";
 import { BlendFunction, ToneMappingMode } from "postprocessing";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
 export default function Experience() {
-  const orbitRef = useRef<OrbitControlsImpl | null>(null);
+  const orbitRef = useRef<OrbitControlsImpl | null>(null);	
 
   return (
     <Canvas
@@ -61,9 +61,9 @@ export default function Experience() {
           aoRadius={3}
           intensity={3}
           color="#8c5116"
-        //   halfRes={false}
+          halfRes={false}
 		  screenSpaceRadius={false}
-        //   distanceFalloff={0.4}
+          distanceFalloff={0.4}
         />
         <BrightnessContrast
           brightness={-0.04}

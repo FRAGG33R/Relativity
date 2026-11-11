@@ -2,20 +2,31 @@ interface SectionContentProps {
   index: string;
   title: string;
   body: string;
-  opacity: number;
-  translateY: number;
   align: "left" | "center" | "right";
+  total: number;
 }
+
+const CHAPTER_SUBTITLE: Record<string, string> = {
+  "01": "Orientation",
+  "02": "Perspective",
+  "03": "Observation",
+  "04": "Inversion",
+  "05": "Skepticism",
+  "06": "Recognition",
+  "07": "Adaptation",
+  "08": "Reconciliation",
+  "09": "Revelation",
+};
 
 export function SectionContent({
   index,
   title,
   body,
-  opacity,
-  translateY,
   align,
+  total,
 }: SectionContentProps) {
-	
+  const subtitle = CHAPTER_SUBTITLE[index] ?? "Observation";
+
   const wrapperAlign = {
     left: "justify-start",
     center: "justify-center",
@@ -34,61 +45,96 @@ export function SectionContent({
     right: "pr-10 md:pr-16 lg:pr-24",
   }[align];
 
-  const lineOrigin = {
-    left: "origin-left",
-    center: "origin-center",
-    right: "origin-right",
-  }[align];
-
   const blockAlign = {
     left: "items-start",
     center: "items-center",
     right: "items-end",
   }[align];
 
-  const ghostAlign = {
-    left: "-left-4",
-    center: "left-1/2 -translate-x-1/2",
-    right: "-right-4",
+  const lineOrigin = {
+    left: "origin-left",
+    center: "origin-center",
+    right: "origin-right",
+  }[align];
+
+  const ghostOffset = {
+    left: "-top-20 md:-top-28 -left-5 md:-left-8",
+    center: "-top-20 md:-top-28 left-1/2 -translate-x-1/2",
+    right: "-top-20 md:-top-28 -right-5 md:-right-8",
   }[align];
 
   return (
-    <div
-      className={`flex w-full ${wrapperAlign} ${padding}`}
-      style={{
-        opacity,
-        transform: `translateY(${translateY}px)`,
-        willChange: "opacity, transform",
-      }}
-    >
-      <div className={`relative max-w-xl ${textAlign} flex flex-col ${blockAlign}`}>
+    <div className={`relative flex w-full ${wrapperAlign} ${padding}`}>
+      <div
+        className={`relative max-w-xl flex flex-col ${textAlign} ${blockAlign}`}
+      >
+        {/* Ghost numeral — floating watermark */}
         <span
-          className={`absolute -top-28 font-serif text-[10rem] leading-none text-stone/3 select-none pointer-events-none ${ghostAlign}`}
+          className={`ghost-numeral absolute font-serif italic text-[clamp(9rem,14vw,16rem)] leading-none text-stone select-none pointer-events-none ${ghostOffset}`}
+          style={{ fontFamily: "var(--font-eb-garamond), serif" }}
+          aria-hidden
         >
           {index}
         </span>
 
+        {/* Vertical accent line */}
         <div
-          className={`w-px h-12 bg-linear-to-b from-stone/50 to-transparent mb-6 ${align === "center" ? "mx-auto" : ""}`}
+          className="section-line-drop w-px h-14 bg-linear-to-b from-stone/55 to-transparent mb-7"
+          style={{ animationDelay: "0.2s" }}
         />
 
-        <p className="font-mono text-[10px] md:text-[11.5px] tracking-[0.45em] text-stone/50 uppercase mb-5">
-          Stand {index}
-        </p>
-
+        {/* Chapter meta */}
         <div
-          className={`h-px w-24 bg-stone/30 ${lineOrigin} ${
-            align === "right" ? "ml-auto" : align === "center" ? "mx-auto" : ""
-          }`}
+          className="section-reveal flex items-center gap-3 mb-5"
+          style={{ animationDelay: "0.4s" }}
+        >
+          <span className="font-mono text-[10px] tracking-[0.4em] text-stone/50 uppercase">
+            Frame {index}
+          </span>
+          <span className="w-3 h-px bg-stone/25" />
+          <span
+            className="text-[12px] tracking-[0.08em] text-stone/65 italic lowercase"
+            style={{ fontFamily: "var(--font-eb-garamond), serif" }}
+          >
+            {subtitle}
+          </span>
+        </div>
+
+        {/* Horizontal line */}
+        <div
+          className={`section-line-expand h-px w-16 bg-stone/35 ${lineOrigin}`}
+          style={{ animationDelay: "0.55s" }}
         />
 
-        <h2 className="mt-6 font-sans text-[clamp(1.25rem,2.2vw,2rem)] font-extralight uppercase tracking-[0.08em] text-stone leading-[1.15]">
+        {/* Title */}
+        <h2
+          className="section-reveal mt-7 font-sans text-[clamp(1.35rem,2.4vw,2.15rem)] font-extralight uppercase tracking-widest text-stone leading-[1.15] max-w-[18ch]"
+          style={{ animationDelay: "0.7s" }}
+        >
           {title}
         </h2>
 
-        <p className="mt-6 font-mono text-[14px] md:text-[16px] tracking-[0.04em] text-stone/55 leading-loose max-w-[440px]">
+        {/* Body — literary italic serif */}
+        <p
+          className="section-reveal mt-6 text-[clamp(1.02rem,1.25vw,1.2rem)] tracking-[0.005em] text-stone/75 leading-[1.7] max-w-[44ch] italic"
+          style={{
+            animationDelay: "0.85s",
+            fontFamily: "var(--font-eb-garamond), serif",
+          }}
+        >
           {body}
         </p>
+
+        {/* Signature — elegant meta footer */}
+        <div
+          className="section-reveal mt-10 flex items-center gap-2.5"
+          style={{ animationDelay: "1.05s" }}
+        >
+          <span className="block w-1 h-1 rounded-full bg-stone/45" />
+          <span className="font-mono text-[9px] tracking-[0.4em] uppercase text-stone/40">
+            {index} &mdash; {String(total - 1).padStart(2, "0")}
+          </span>
+        </div>
       </div>
     </div>
   );

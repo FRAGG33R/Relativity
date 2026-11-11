@@ -149,6 +149,102 @@ body {
   animation: scroll-line 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
+/* Section stand overlays */
+
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.section-reveal {
+  opacity: 0;
+  animation: section-reveal 1.1s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+
+@keyframes section-line-drop {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.section-line-drop {
+  transform: scaleY(0);
+  animation: section-line-drop 1.2s cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+  transform-origin: top;
+}
+
+@keyframes section-line-expand {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.section-line-expand {
+  transform: scaleX(0);
+  animation: section-line-expand 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ghost-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes ghost-reveal {
+  from {
+    opacity: 0;
+    letter-spacing: 0.25em;
+    filter: blur(10px);
+  }
+  to {
+    opacity: 0.08;
+    letter-spacing: 0;
+    filter: blur(0);
+  }
+}
+
+.ghost-numeral {
+  opacity: 0;
+  animation:
+    ghost-reveal 1.8s cubic-bezier(0.2, 0.9, 0.25, 1) forwards,
+    ghost-float 9s ease-in-out 1.8s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes horizon-sweep {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.horizon-sweep {
+  transform: scaleX(0);
+  animation: horizon-sweep 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center;
+}
+
 /* --- Loader --- */
 
 @keyframes loader-enter {

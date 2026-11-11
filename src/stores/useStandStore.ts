@@ -16,20 +16,10 @@ export interface Stand {
   overlay: StandOverlay;
 }
 
-/**
- * Camera positions/targets are placeholders — fine-tune them in dev mode:
- *   1. Temporarily re-enable <OrbitControls /> in experience.tsx
- *   2. Press "P" to log camera position + lookAt target (dev only)
- *   3. Copy the logged values into the stand below
- *   4. Remove OrbitControls again
- */
-//temp-data : stand-03 : position: [-1.3, 8, 3.17], target: [12, 31.9, -12]
-
 export const STANDS: Stand[] = [
   {
     id: "hero",
     camera: { position: [-0.7, 9.6, -4.75], target: [-1.1, 9.5, -14]},
-	// camera: { position: [-1.8, 16, 24], target: [-2, 10, 10]},	
     overlay: {
       type: "hero",
       title: "Frame of Reference",
@@ -62,8 +52,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "03",
-      title: "Get an overview",
-      body: "Zoom out—clarity arrives, but certainty quietly starts to dissolve.",
+      title: "Defy gravity",
+      body: "Watch gravity hesitate; it obeys viewpoint more than physics.",
     },
   },
   {
@@ -72,8 +62,8 @@ export const STANDS: Stand[] = [
     overlay: {
       type: "section",
       index: "04",
-      title: "Defy gravity",
-      body: "Watch gravity hesitate; it obeys viewpoint more than physics.",
+      title: "Get an overview",
+      body: "Zoom out—clarity arrives, but certainty quietly starts to dissolve.",
     },
   },
   {
