@@ -14,7 +14,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-background"
       style={{
         clipPath: phase === "exiting" ? "inset(50% 0 50% 0)" : "inset(0 0 0 0)",
         transition: "clip-path 1.3s cubic-bezier(0.76, 0, 0.24, 1)",
@@ -34,7 +34,7 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
       <AnimatedCube displayed={displayed} />
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center select-none">
+      <div className="relative z-10 flex flex-col items-center select-none px-6 scale-[0.85] md:scale-100">
         <p
           className="loader-enter font-mono mb-1 text-[10px] uppercase tracking-[0.45em] text-stone-dim"
           style={{ animationDelay: "0.2s" }}

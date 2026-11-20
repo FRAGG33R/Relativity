@@ -123,12 +123,14 @@ interface StandState {
   isTransitioning: boolean;
   direction: 1 | -1;
   loaderDone: boolean;
+  sceneReady: boolean;
 
   goNext: () => void;
   goPrev: () => void;
   goToStand: (index: number) => void;
   setTransitioning: (v: boolean) => void;
   setLoaderDone: () => void;
+  setSceneReady: () => void;
 }
 
 const COOLDOWN_MS = 1200;
@@ -139,6 +141,7 @@ export const useStandStore = create<StandState>((set, get) => ({
   isTransitioning: false,
   direction: 1,
   loaderDone: false,
+  sceneReady: false,
 
   goNext: () => {
     const { currentIndex, isTransitioning, loaderDone } = get();
@@ -187,4 +190,5 @@ export const useStandStore = create<StandState>((set, get) => ({
 
   setTransitioning: (v) => set({ isTransitioning: v }),
   setLoaderDone: () => set({ loaderDone: true }),
+  setSceneReady: () => set({ sceneReady: true }),
 }));

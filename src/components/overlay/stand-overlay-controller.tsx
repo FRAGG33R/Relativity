@@ -52,7 +52,7 @@ export function StandOverlayController() {
       <Logo onLogoClick={() => goToStand(0)} />
 
       {/* Top-right frame counter */}
-      <div className="absolute top-10 right-10 md:right-12 flex flex-col items-end gap-2">
+      <div className="absolute top-9 md:top-10 right-9 md:right-12 flex flex-col items-end gap-1.5 md:gap-2">
         <span className="font-mono text-[9px] tracking-[0.45em] text-stone/35 uppercase">
           Frame
         </span>
@@ -95,8 +95,8 @@ export function StandOverlayController() {
       </div>
 
       {/* Stand indicator dashes with horizon line */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-auto">
-        <div className="relative flex items-center gap-2.5 px-8">
+      <div className="absolute bottom-9 md:bottom-10 left-1/2 -translate-x-1/2 pointer-events-auto">
+        <div className="relative flex items-center gap-2 md:gap-2.5 px-6 md:px-8">
           {/* Horizon line behind dashes */}
           <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 horizon-sweep bg-linear-to-r from-transparent via-stone/15 to-transparent" />
 

@@ -6,6 +6,8 @@ import { RelativePuzzle } from "./relative-puzzle";
 import { CameraTrackingLight } from "./camera-tracking-light";
 import { CameraController } from "./camera-controller";
 import { AtmosphericBackground } from "./atmospheric-background";
+import { ResponsiveFov } from "./responsive-fov";
+import { SceneReady } from "./scene-ready";
 import {
   EffectComposer,
   N8AO,
@@ -35,6 +37,7 @@ export default function Experience() {
       shadows={{ type: VSMShadowMap }}
     >
       <AtmosphericBackground />
+      <ResponsiveFov />
       <CameraController orbitRef={orbitRef} />
       <OrbitControls ref={orbitRef} enabled={false} />
 
@@ -83,6 +86,7 @@ export default function Experience() {
 		  
           environmentIntensity={0.15}
         />
+        <SceneReady />
       </Suspense>
     </Canvas>
   );

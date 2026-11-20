@@ -41,9 +41,9 @@ export function SectionContent({
   }[align];
 
   const padding = {
-    left: "pl-10 md:pl-16 lg:pl-24",
-    center: "px-8",
-    right: "pr-10 md:pr-16 lg:pr-24",
+    left: "pl-9 pr-9 md:pr-0 md:pl-16 lg:pl-24",
+    center: "px-9 md:px-8",
+    right: "pr-9 pl-9 md:pl-0 md:pr-16 lg:pr-24",
   }[align];
 
   const blockAlign = {
@@ -59,9 +59,9 @@ export function SectionContent({
   }[align];
 
   const ghostOffset = {
-    left: "-top-20 md:-top-28 -left-5 md:-left-8",
-    center: "-top-20 md:-top-28 left-1/2 -translate-x-1/2",
-    right: "-top-20 md:-top-28 -right-5 md:-right-8",
+    left: "-top-14 md:-top-28 -left-3 md:-left-8",
+    center: "-top-14 md:-top-28 left-1/2 -translate-x-1/2",
+    right: "-top-14 md:-top-28 -right-3 md:-right-8",
   }[align];
 
   return (
@@ -71,7 +71,7 @@ export function SectionContent({
       >
         {/* Ghost numeral — floating watermark */}
         <span
-          className={`ghost-numeral ${highOpacityStand ? "ghost-numeral-high-opacity" : ""} absolute font-serif italic text-[clamp(9rem,14vw,16rem)] leading-none text-stone select-none pointer-events-none ${ghostOffset}`}
+          className={`ghost-numeral ${highOpacityStand ? "ghost-numeral-high-opacity" : ""} absolute font-serif italic text-[clamp(6rem,14vw,16rem)] leading-none text-stone select-none pointer-events-none ${ghostOffset}`}
           style={{ fontFamily: "var(--font-eb-garamond), serif" }}
           aria-hidden
         >
@@ -80,21 +80,21 @@ export function SectionContent({
 
         {/* Vertical accent line */}
         <div
-          className="section-line-drop w-px h-14 bg-linear-to-b from-stone/55 to-transparent mb-7"
+          className="section-line-drop w-px h-10 md:h-14 bg-linear-to-b from-stone/55 to-transparent mb-5 md:mb-7"
           style={{ animationDelay: "0.2s" }}
         />
 
         {/* Chapter meta */}
         <div
-          className="section-reveal flex items-center gap-3 mb-5"
+          className="section-reveal flex items-center gap-2 md:gap-3 mb-4 md:mb-5"
           style={{ animationDelay: "0.4s" }}
         >
-          <span className="font-mono text-[14px] tracking-[0.4em] text-stone/60 uppercase">
+          <span className="font-mono text-[10px] md:text-[14px] tracking-[0.3em] md:tracking-[0.4em] text-stone/60 uppercase">
             Frame {index}
           </span>
           <span className="w-3 h-px bg-stone/45" />
           <span
-            className="text-[14px] tracking-[0.04em] text-stone/75 italic lowercase"
+            className="text-[12px] md:text-[14px] tracking-[0.04em] text-stone/75 italic lowercase"
             style={{ fontFamily: "var(--font-eb-garamond), serif" }}
           >
             {subtitle}
@@ -109,7 +109,7 @@ export function SectionContent({
 
         {/* Title */}
         <h2
-          className="section-reveal mt-7 font-sans text-[clamp(1.35rem,2.4vw,2.15rem)] font-extralight uppercase tracking-widest text-stone leading-[1.15] max-w-[18ch]"
+          className="section-reveal mt-5 md:mt-7 font-sans text-[clamp(1.1rem,2.4vw,2.15rem)] font-extralight uppercase tracking-widest text-stone leading-[1.15] max-w-[18ch]"
           style={{ animationDelay: "0.7s" }}
         >
           {title}
@@ -117,7 +117,7 @@ export function SectionContent({
 
         {/* Body — literary italic serif */}
         <p
-          className="section-reveal mt-6 text-[clamp(1.02rem,1.25vw,1.2rem)] tracking-[0.005em] text-stone/75 leading-[1.7] max-w-[44ch] italic"
+          className="section-reveal mt-4 md:mt-6 text-[clamp(0.9rem,1.25vw,1.2rem)] tracking-[0.005em] text-stone/75 leading-[1.6] md:leading-[1.7] max-w-[34ch] md:max-w-[44ch] italic"
           style={{
             animationDelay: "0.85s",
             fontFamily: "var(--font-eb-garamond), serif",
@@ -128,7 +128,7 @@ export function SectionContent({
 
         {/* Signature — elegant meta footer */}
         <div
-          className="section-reveal mt-10 flex items-center gap-2.5"
+          className="section-reveal mt-6 md:mt-10 flex items-center gap-2.5"
           style={{ animationDelay: "1.05s" }}
         >
           <span className="block w-1 h-1 rounded-full bg-stone/45" />
