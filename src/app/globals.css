@@ -525,9 +525,7 @@ body {
 
 /* Percentage display */
 .percentage-display {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
+  /* Layout (grid + fixed width) is handled by utilities in loader.tsx */
   animation: subtle-glow 3s ease-in-out infinite;
   /* filter: drop-shadow(0 0 40px rgba(232, 228, 222, 0.15));; */
 }

@@ -52,13 +52,31 @@ export default function Loader({ onFinished }: { onFinished: () => void }) {
           <div className="corner-bracket corner-br" />
 
           {/* Percentage */}
-          <div className="percentage-display px-4">
-            <span className="font-serif text-[clamp(6rem,16vw,13rem)] leading-none tracking-tight text-stone">
-              {pct}
-            </span>
-            <span className="font-serif text-[clamp(2rem,5vw,4rem)] leading-none tracking-tight text-stone-dim ml-2">
-              %
-            </span>
+          {/*
+            Fixed-size box: an invisible "100%" reserves the widest possible
+            footprint, and the live value is centered on top of it, so the
+            corner brackets never shift as digits change width.
+          */}
+          <div className="percentage-display grid px-4">
+            <div
+              aria-hidden
+              className="invisible col-start-1 row-start-1 flex items-baseline"
+            >
+              <span className="font-serif text-[clamp(6rem,16vw,13rem)] leading-none tracking-tight">
+                100
+              </span>
+              <span className="font-serif text-[clamp(2rem,5vw,4rem)] leading-none tracking-tight ml-2">
+                %
+              </span>
+            </div>
+            <div className="col-start-1 row-start-1 flex items-baseline justify-center">
+              <span className="font-serif text-[clamp(6rem,16vw,13rem)] leading-none tracking-tight text-stone tabular-nums">
+                {pct}
+              </span>
+              <span className="font-serif text-[clamp(2rem,5vw,4rem)] leading-none tracking-tight text-stone-dim ml-2">
+                %
+              </span>
+            </div>
           </div>
         </div>
 

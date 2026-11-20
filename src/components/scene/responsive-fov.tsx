@@ -7,9 +7,9 @@ import { MathUtils, PerspectiveCamera } from "three";
 /** Vertical FOV used on landscape / desktop screens. */
 const BASE_FOV = 45;
 /** Horizontal FOV we try to preserve on portrait screens. */
-const TARGET_H_FOV = 58;
+const TARGET_H_FOV = 55;
 /** Upper bound to avoid fisheye distortion on very tall screens. */
-const MAX_FOV = 80;
+const MAX_FOV =  77;
 
 /**
  * Widens the vertical FOV on narrow/portrait viewports so each stand's
